@@ -1,66 +1,17 @@
 /* Simple pendulum styles. Copyright Interactive Web Designing Pvt. Ltd. */
 
-.sim-head { text-align: center; padding: 56px 6vw 16px; }
-.crumb { margin: 0 0 8px; color: var(--dim); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.sim-head h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; }
-.lead { max-width: 640px; margin: 0 auto; color: var(--muted); }
-
-.sim-layout {
+.sim-page {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 20px 5vw 70px;
-  display: grid;
-  gap: 20px;
-  grid-template-columns: minmax(0, 1fr);
+  padding: 18px 4vw 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-@media (min-width: 960px) {
-  .sim-layout { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
-}
-
-.stage, .controls {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-}
-
-.controls { padding: 20px; }
-.controls h2 { margin: 0 0 6px; font-size: 1.1rem; }
-.hint { margin: 0 0 18px; color: var(--dim); font-size: 0.85rem; }
-.note { margin: 14px 2px 0; color: var(--dim); font-size: 0.85rem; }
-
-.stage canvas { display: block; width: 100%; height: auto; background: #0b0b0b; border-radius: 10px; }
-
-.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
-.readout { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
-.readout span { display: block; color: var(--dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.readout strong { font-size: 1.1rem; }
-
-.ctrl { margin-bottom: 18px; }
-.ctrl label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem; }
-.ctrl .row { display: flex; align-items: center; gap: 10px; }
-.ctrl input[type=range] { flex: 1; min-width: 0; accent-color: #ffffff; }
-.ctrl input[type=number] {
-  width: 92px;
-  padding: 8px 10px;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--line-2);
-  border-radius: 8px;
-  font: inherit;
-}
-
-.buttons { display: flex; gap: 10px; margin-top: 6px; }
-.buttons .btn { flex: 1; text-align: center; }
-.btn-start { background: #f2f2f2; color: #0a0a0a; border-color: #f2f2f2; }
-.btn-start:hover { background: #d9d9d9; border-color: #d9d9d9; }
-
-/* Back link and mobile improvements */
 .back {
-  display: inline-block;
-  margin-bottom: 14px;
+  align-self: flex-start;
   padding: 8px 14px;
   color: var(--muted);
   border: 1px solid var(--line);
@@ -69,36 +20,85 @@
   text-decoration: none;
 }
 .back:hover { color: var(--text); background: var(--panel-2); }
-.ctrl input[type=range] { height: 32px; }
 
-@media (max-width: 959px) {
-  .sim-head { padding: 28px 5vw 6px; }
-  .sim-layout { padding: 12px 4vw 56px; gap: 14px; }
-  .stage { padding: 10px; }
-  .controls { padding: 16px; }
+/* Controls on top */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px 24px;
+  align-items: end;
+  padding: 16px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.controls > h2 { display: none; }
+.controls > .hint, .controls > .chips, .controls > .status { grid-column: 1 / -1; }
+.hint { margin: 0; color: var(--dim); font-size: 0.85rem; }
+
+.ctrl { margin: 0; }
+.ctrl label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 0.9rem; }
+.ctrl .row { display: flex; align-items: center; gap: 10px; }
+.ctrl input[type=range] { flex: 1; min-width: 0; height: 32px; accent-color: #ffffff; }
+.ctrl > select { width: 100%; }
+
+.controls input[type=number],
+.controls input[type=text],
+.controls select {
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  font: inherit;
+}
+.ctrl .row input[type=number] { width: 100px; }
+.ctrl .row select { flex: 1; width: auto; }
+
+.buttons { display: flex; gap: 10px; }
+.buttons .btn { flex: 1; text-align: center; }
+.buttons.small { margin-top: 8px; }
+.btn-start { background: #f2f2f2; color: #0a0a0a; border-color: #f2f2f2; }
+.btn-start:hover { background: #d9d9d9; border-color: #d9d9d9; }
+
+/* The simulation */
+.stage {
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 74vh;
+  object-fit: contain;
+  background: #0b0b0b;
+  border-radius: 10px;
+}
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.readout { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.readout.wide { grid-column: 1 / -1; }
+.readout span { display: block; color: var(--dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.readout strong { font-size: 1.1rem; word-break: break-word; }
+
+/* Info at the bottom */
+.sim-info { max-width: 760px; margin: 18px auto 0; text-align: center; }
+.crumb { margin: 0 0 8px; color: var(--dim); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.sim-info h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; }
+.lead { margin: 0 0 12px; color: var(--muted); }
+.note { margin: 0; color: var(--dim); font-size: 0.9rem; }
+
+@media (max-width: 700px) {
+  .sim-page { padding: 12px 3vw 48px; gap: 12px; }
+  .controls { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+  .stage { padding: 6px; }
   .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .readout { padding: 8px 10px; }
   .readout.wide { grid-column: 1 / -1; }
-  .controls > .buttons {
-    position: sticky;
-    bottom: 0;
-    z-index: 4;
-    margin: 0 -16px -16px;
-    padding: 12px 16px;
-    background: var(--panel);
-    border-top: 1px solid var(--line);
-    border-radius: 0 0 var(--radius) var(--radius);
-  }
-  .ctrl input[type=number], .controls select { min-height: 42px; }
 }
-
-/* Gold accents */
-.crumb { color: var(--gold); }
-.readout strong { color: var(--gold-soft); }
-.stage, .controls { border-color: rgba(212, 175, 55, 0.25); }
-.ctrl input[type=range] { accent-color: var(--gold); }
-.btn-start { background: var(--gold); color: #0a0a0a; border-color: var(--gold); }
-.btn-start:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: #0a0a0a; }
-.back:hover { border-color: var(--gold); color: var(--gold-soft); }
-.chip:hover { border-color: var(--gold); }
-.arrow.new { color: var(--gold-soft); text-shadow: 0 0 10px rgba(241, 215, 122, 0.9); }

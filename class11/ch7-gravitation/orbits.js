@@ -5,8 +5,11 @@
 
   var canvas = document.getElementById('sim');
   var ctx = canvas.getContext('2d');
-  var W = canvas.width;
-  var H = canvas.height;
+  var W = 800;
+  var H = 450;
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  ctx.scale(2, 2);
   var DEFAULTS = { starmass: 1, planetmass: 0.000003, peri: 1, ecc: 0 };
   var KMS = 4.74047;
 

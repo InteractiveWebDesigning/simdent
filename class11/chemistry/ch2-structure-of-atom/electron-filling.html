@@ -29,26 +29,8 @@
   </header>
 
   <div class='page-body'>
-    <section class='sim-head'>
+    <div class='sim-page'>
       <a class='back' href='../../../index.html'>&larr; All simulations</a>
-      <p class='crumb'>Class 11 · Chemistry · Structure of Atom</p>
-      <h1>Electron Filling</h1>
-      <p class='lead'>Pick an element and watch its electrons fill the orbitals one by one, following the Aufbau principle, Hund's rule and the Pauli exclusion principle.</p>
-    </section>
-
-    <section class='sim-layout'>
-      <div class='stage'>
-        <p class='energy'>Energy ↑ (higher subshells at the top)</p>
-        <div id='diagram' class='diagram' aria-live='polite'></div>
-        <div class='readouts'>
-          <div class='readout'><span>Element</span><strong id='out-element'>0</strong></div>
-          <div class='readout'><span>Electrons placed</span><strong id='out-count'>0</strong></div>
-          <div class='readout'><span>Unpaired electrons</span><strong id='out-unpaired'>0</strong></div>
-          <div class='readout wide'><span>Electronic configuration</span><strong id='out-config'>0</strong></div>
-          <div class='readout wide'><span>Short form</span><strong id='out-short'>0</strong></div>
-        </div>
-        <p class='note'>Chromium, copper and a few heavier elements use half-filled or fully filled d subshells, so their configurations differ slightly from the simple filling order. This simulation covers atomic numbers 1 to 54.</p>
-      </div>
 
       <aside class='controls'>
         <h2>Controls</h2>
@@ -67,7 +49,28 @@
           <button class='btn' id='reset' type='button'>Reset</button>
         </div>
       </aside>
-    </section>
+
+      <section class='sim-main'>
+        <div class='stage'>
+        <p class='energy'>Energy ↑ (higher subshells at the top)</p>
+        <div id='diagram' class='diagram' aria-live='polite'></div>
+        <div class='readouts'>
+          <div class='readout'><span>Element</span><strong id='out-element'>0</strong></div>
+          <div class='readout'><span>Electrons placed</span><strong id='out-count'>0</strong></div>
+          <div class='readout'><span>Unpaired electrons</span><strong id='out-unpaired'>0</strong></div>
+          <div class='readout wide'><span>Electronic configuration</span><strong id='out-config'>0</strong></div>
+          <div class='readout wide'><span>Short form</span><strong id='out-short'>0</strong></div>
+        </div>
+      </div>
+      </section>
+
+      <section class='sim-info'>
+        <p class='crumb'>Class 11 · Chemistry · Structure of Atom</p>
+      <h1>Electron Filling</h1>
+      <p class='lead'>Pick an element and watch its electrons fill the orbitals one by one, following the Aufbau principle, Hund's rule and the Pauli exclusion principle.</p>
+        <p class='note'>Chromium, copper and a few heavier elements use half-filled or fully filled d subshells, so their configurations differ slightly from the simple filling order. This simulation covers atomic numbers 1 to 54.</p>
+      </section>
+    </div>
   </div>
 
   <footer>

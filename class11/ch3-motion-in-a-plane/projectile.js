@@ -4,8 +4,11 @@
 
   var canvas = document.getElementById('sim');
   var ctx = canvas.getContext('2d');
-  var W = canvas.width;
-  var H = canvas.height;
+  var W = 800;
+  var H = 450;
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  ctx.scale(2, 2);
   var LEFT = 70;
   var GROUND = H - 48;
   var DEFAULTS = { speed: 30, angle: 45, height: 0, gravity: 9.8 };

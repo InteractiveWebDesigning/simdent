@@ -29,25 +29,8 @@
   </header>
 
   <div class='page-body'>
-    <section class='sim-head'>
+    <div class='sim-page'>
       <a class='back' href='../../index.html'>&larr; All simulations</a>
-      <p class='crumb'>Class 11 · Physics · Gravitation</p>
-      <h1>Planetary Orbits</h1>
-      <p class='lead'>Change the masses and the orbit, or load a planet from the solar system. Both bodies move around their common centre of mass.</p>
-    </section>
-
-    <section class='sim-layout'>
-      <div class='stage'>
-        <canvas id='sim' width='800' height='450' role='img' aria-label='Planetary orbit animation'></canvas>
-        <div class='readouts'>
-          <div class='readout'><span>Orbital period</span><strong id='out-period'>0</strong></div>
-          <div class='readout'><span>Semi-major axis</span><strong id='out-a'>0</strong></div>
-          <div class='readout'><span>Distance now</span><strong id='out-dist'>0</strong></div>
-          <div class='readout'><span>Planet speed</span><strong id='out-speed'>0</strong></div>
-          <div class='readout'><span>Time elapsed</span><strong id='out-now'>0</strong></div>
-        </div>
-        <p class='note'>Units: masses in solar masses, distances in AU, time in years. A heavier planet makes the star wobble more. The dashed line is the planet path.</p>
-      </div>
 
       <aside class='controls'>
         <h2>Controls</h2>
@@ -101,7 +84,27 @@
           <button class='btn' id='reset' type='button'>Reset</button>
         </div>
       </aside>
-    </section>
+
+      <section class='sim-main'>
+        <div class='stage'>
+        <canvas id='sim' width='800' height='450' role='img' aria-label='Planetary orbit animation'></canvas>
+        <div class='readouts'>
+          <div class='readout'><span>Orbital period</span><strong id='out-period'>0</strong></div>
+          <div class='readout'><span>Semi-major axis</span><strong id='out-a'>0</strong></div>
+          <div class='readout'><span>Distance now</span><strong id='out-dist'>0</strong></div>
+          <div class='readout'><span>Planet speed</span><strong id='out-speed'>0</strong></div>
+          <div class='readout'><span>Time elapsed</span><strong id='out-now'>0</strong></div>
+        </div>
+      </div>
+      </section>
+
+      <section class='sim-info'>
+        <p class='crumb'>Class 11 · Physics · Gravitation</p>
+      <h1>Planetary Orbits</h1>
+      <p class='lead'>Change the masses and the orbit, or load a planet from the solar system. Both bodies move around their common centre of mass.</p>
+        <p class='note'>Units: masses in solar masses, distances in AU, time in years. A heavier planet makes the star wobble more. The dashed line is the planet path.</p>
+      </section>
+    </div>
   </div>
 
   <footer>

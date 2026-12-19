@@ -29,25 +29,8 @@
   </header>
 
   <div class='page-body'>
-    <section class='sim-head'>
+    <div class='sim-page'>
       <a class='back' href='../../../index.html'>&larr; All simulations</a>
-      <p class='crumb'>Class 11 · Chemistry · Equilibrium</p>
-      <h1>Le Chatelier's Principle</h1>
-      <p class='lead'>Start a reaction, wait for equilibrium, then disturb it. Add or remove a species, change the temperature, or change the volume, and watch which way the equilibrium shifts. You can also edit the equation.</p>
-    </section>
-
-    <section class='sim-layout'>
-      <div class='stage'>
-        <p class='equation' id='equation'></p>
-        <p class='heat' id='heat'></p>
-        <canvas id='sim' width='800' height='450' role='img' aria-label='Concentration against time chart'></canvas>
-        <div class='readouts'>
-          <div class='readout'><span>Kc at this temperature</span><strong id='out-k'>0</strong></div>
-          <div class='readout'><span>Reaction quotient Q</span><strong id='out-q'>0</strong></div>
-          <div class='readout wide'><span>What happens</span><strong id='out-shift'>0</strong></div>
-        </div>
-        <p class='note'>All species are treated as gases in a closed container. If Q is smaller than Kc the reaction moves toward products, and if Q is larger it moves toward reactants.</p>
-      </div>
 
       <aside class='controls'>
         <h2>Reaction</h2>
@@ -63,33 +46,6 @@
             <option value='custom'>Custom (edit below)</option>
           </select>
         </div>
-
-        <p class='hint'>Edit the equation: coefficient, name and starting moles. Use a coefficient of 0 to leave a species out.</p>
-
-        <div class='eq-grid eq-head'><span>Coef.</span><span>Species</span><span>Start (mol)</span></div>
-        <div class='eq-role'>Reactant 1</div>
-        <div class='eq-grid'><input type='number' id='co-0' min='0' max='6' step='1' value='1' aria-label='Reactant 1 coefficient'><input type='text' id='nm-0' value='N2' maxlength='12' aria-label='Reactant 1 name'><input type='number' id='mo-0' min='0' step='any' value='1' aria-label='Reactant 1 starting moles'></div>
-        <div class='eq-role'>Reactant 2</div>
-        <div class='eq-grid'><input type='number' id='co-1' min='0' max='6' step='1' value='3' aria-label='Reactant 2 coefficient'><input type='text' id='nm-1' value='H2' maxlength='12' aria-label='Reactant 2 name'><input type='number' id='mo-1' min='0' step='any' value='3' aria-label='Reactant 2 starting moles'></div>
-        <div class='eq-role'>Product 1</div>
-        <div class='eq-grid'><input type='number' id='co-2' min='0' max='6' step='1' value='2' aria-label='Product 1 coefficient'><input type='text' id='nm-2' value='NH3' maxlength='12' aria-label='Product 1 name'><input type='number' id='mo-2' min='0' step='any' value='0' aria-label='Product 1 starting moles'></div>
-        <div class='eq-role'>Product 2</div>
-        <div class='eq-grid'><input type='number' id='co-3' min='0' max='6' step='1' value='0' aria-label='Product 2 coefficient'><input type='text' id='nm-3' value='' maxlength='12' aria-label='Product 2 name'><input type='number' id='mo-3' min='0' step='any' value='0' aria-label='Product 2 starting moles'></div>
-
-        <div class='two'>
-          <div class='ctrl'>
-            <label for='dh'>ΔH (kJ, negative = exothermic)</label>
-            <input type='number' id='dh' step='any' value='-92' placeholder='e.g. -92'>
-          </div>
-          <div class='ctrl'>
-            <label for='k0'>Kc at 500 K</label>
-            <input type='number' id='k0' min='0' step='any' value='0.5' placeholder='e.g. 0.5'>
-          </div>
-        </div>
-
-        <p class='status' id='status' role='status'></p>
-
-        <h2 class='sub'>Disturb the equilibrium</h2>
 
         <div class='ctrl'>
           <label for='temp-num'>Temperature (K)</label>
@@ -123,8 +79,57 @@
           <button class='btn btn-start' id='start' type='button'>Start</button>
           <button class='btn' id='reset' type='button'>Reset</button>
         </div>
+        <p class='status' id='status' role='status'></p>
       </aside>
-    </section>
+
+      <section class='sim-main'>
+        <div class='stage'>
+        <p class='equation' id='equation'></p>
+        <p class='heat' id='heat'></p>
+        <canvas id='sim' width='800' height='450' role='img' aria-label='Concentration against time chart'></canvas>
+        <div class='readouts'>
+          <div class='readout'><span>Kc at this temperature</span><strong id='out-k'>0</strong></div>
+          <div class='readout'><span>Reaction quotient Q</span><strong id='out-q'>0</strong></div>
+          <div class='readout wide'><span>What happens</span><strong id='out-shift'>0</strong></div>
+        </div>
+      </div>
+      </section>
+
+      <section class='sim-editor'>
+        <h2 class='editor-title'>Edit the equation</h2>
+        <div class='controls editor'>
+          <p class='hint'>Edit the equation: coefficient, name and starting moles. Use a coefficient of 0 to leave a species out.</p>
+
+        <div class='eq-grid eq-head'><span>Coef.</span><span>Species</span><span>Start (mol)</span></div>
+        <div class='eq-role'>Reactant 1</div>
+        <div class='eq-grid'><input type='number' id='co-0' min='0' max='6' step='1' value='1' aria-label='Reactant 1 coefficient'><input type='text' id='nm-0' value='N2' maxlength='12' aria-label='Reactant 1 name'><input type='number' id='mo-0' min='0' step='any' value='1' aria-label='Reactant 1 starting moles'></div>
+        <div class='eq-role'>Reactant 2</div>
+        <div class='eq-grid'><input type='number' id='co-1' min='0' max='6' step='1' value='3' aria-label='Reactant 2 coefficient'><input type='text' id='nm-1' value='H2' maxlength='12' aria-label='Reactant 2 name'><input type='number' id='mo-1' min='0' step='any' value='3' aria-label='Reactant 2 starting moles'></div>
+        <div class='eq-role'>Product 1</div>
+        <div class='eq-grid'><input type='number' id='co-2' min='0' max='6' step='1' value='2' aria-label='Product 1 coefficient'><input type='text' id='nm-2' value='NH3' maxlength='12' aria-label='Product 1 name'><input type='number' id='mo-2' min='0' step='any' value='0' aria-label='Product 1 starting moles'></div>
+        <div class='eq-role'>Product 2</div>
+        <div class='eq-grid'><input type='number' id='co-3' min='0' max='6' step='1' value='0' aria-label='Product 2 coefficient'><input type='text' id='nm-3' value='' maxlength='12' aria-label='Product 2 name'><input type='number' id='mo-3' min='0' step='any' value='0' aria-label='Product 2 starting moles'></div>
+
+        <div class='two'>
+          <div class='ctrl'>
+            <label for='dh'>ΔH (kJ, negative = exothermic)</label>
+            <input type='number' id='dh' step='any' value='-92' placeholder='e.g. -92'>
+          </div>
+          <div class='ctrl'>
+            <label for='k0'>Kc at 500 K</label>
+            <input type='number' id='k0' min='0' step='any' value='0.5' placeholder='e.g. 0.5'>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class='sim-info'>
+        <p class='crumb'>Class 11 · Chemistry · Equilibrium</p>
+      <h1>Le Chatelier's Principle</h1>
+      <p class='lead'>Start a reaction, wait for equilibrium, then disturb it. Add or remove a species, change the temperature, or change the volume, and watch which way the equilibrium shifts. You can also edit the equation.</p>
+        <p class='note'>All species are treated as gases in a closed container. If Q is smaller than Kc the reaction moves toward products, and if Q is larger it moves toward reactants.</p>
+      </section>
+    </div>
   </div>
 
   <footer>

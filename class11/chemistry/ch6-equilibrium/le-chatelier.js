@@ -5,8 +5,11 @@
 
   var canvas = document.getElementById('sim');
   var ctx = canvas.getContext('2d');
-  var W = canvas.width;
-  var H = canvas.height;
+  var W = 800;
+  var H = 450;
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  ctx.scale(2, 2);
 
   var SIGN = [-1, -1, 1, 1];
   var COLORS = ['#f5c542', '#9ca3af', '#7dd3fc', '#fdba74'];
