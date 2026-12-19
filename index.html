@@ -14,40 +14,66 @@
       <img src="logo.svg" alt="" width="40" height="40">
       <span>Simdent</span>
     </a>
-    <nav>
-      <a href="#classes">Classes</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+    <div class="menu-wrap">
+      <button id="menu-toggle" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+      <ul id="site-menu" class="menu" hidden>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="terms.html">Terms and Conditions</a></li>
+      </ul>
+    </div>
   </header>
 
   <section class="hero">
     <h1>Learn physics by <span>doing</span></h1>
     <p>Interactive simulations for Class 11 and 12 students. Change a value and watch what happens.</p>
     <a class="btn" href="#classes">Explore simulations</a>
+
+    <div class="chooser" role="group" aria-label="Choose class">
+      <span class="chooser-label">Choose class</span>
+      <div class="seg">
+        <button type="button" class="active" data-class-btn="11" aria-pressed="true">11th</button>
+        <button type="button" data-class-btn="12" aria-pressed="false">12th</button>
+      </div>
+    </div>
   </section>
 
   <main id="classes">
-    <section class="class-block">
-      <h2>Class 11 Physics</h2>
-      <div class="cards">
-        <article class="card">
-          <span class="tag">Chapter 3</span>
-          <h3>Motion in a Plane</h3>
-          <p>Projectile motion with launch speed and angle controls.</p>
-          <span class="status">Coming soon</span>
-        </article>
+    <section data-class-view="11">
+      <h2 class="view-title">Class 11</h2>
+
+      <div class="subject">
+        <h3 class="subject-title">Physics</h3>
+        <div class="cards">
+          <article class="card">
+            <span class="tag">Chapter 3</span>
+            <h3>Motion in a Plane</h3>
+            <p>Projectile motion with launch speed and angle controls.</p>
+            <span class="status">Coming soon</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="subject">
+        <h3 class="subject-title">Chemistry</h3>
+        <p class="empty">Coming later.</p>
       </div>
     </section>
 
-    <section class="class-block">
-      <h2>Class 12 Physics</h2>
-      <p class="empty">Simulations coming soon.</p>
-    </section>
+    <section data-class-view="12" hidden>
+      <h2 class="view-title">Class 12</h2>
 
-    <section class="class-block">
-      <h2>Chemistry</h2>
-      <p class="empty">Coming later.</p>
+      <div class="subject">
+        <h3 class="subject-title">Physics</h3>
+        <p class="empty">Simulations coming soon.</p>
+      </div>
+
+      <div class="subject">
+        <h3 class="subject-title">Chemistry</h3>
+        <p class="empty">Coming later.</p>
+      </div>
     </section>
   </main>
 

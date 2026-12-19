@@ -14,29 +14,66 @@
       <img src="logo.svg" alt="" width="40" height="40">
       <span>Simdent</span>
     </a>
-    <nav>
-      <a href="index.html#classes">Classes</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+    <div class="menu-wrap">
+      <button id="menu-toggle" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+      <ul id="site-menu" class="menu" hidden>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="terms.html">Terms and Conditions</a></li>
+      </ul>
+    </div>
   </header>
 
-  <section class="page-hero">
-    <h1>About Simdent</h1>
-    <p>Simulations for students, built by Interactive Web Designing Pvt. Ltd.</p>
-  </section>
+  <div class="page-body">
+    <section class="page-hero">
+      <h1>About Simdent</h1>
+      <p>Simulations for Students, built by Interactive Web Designing Pvt. Ltd.</p>
+    </section>
 
-  <section class="panel">
-    <h2>What we do</h2>
-    <p>Simdent turns hard-to-picture physics concepts into simple, hands-on simulations. Each concept has its own page with sliders and a reset button, so you can test ideas and see the results right away.</p>
-    <h2>Who it is for</h2>
-    <p>Students in Class 11 and Class 12, along with anyone who wants a clear, visual way to understand the subject.</p>
-    <h2>Our scope</h2>
-    <p>We start with Class 11 and 12 Physics and plan to add Chemistry later. All content is currently in English.</p>
-  </section>
+    <div class="content">
+      <section class="block">
+        <h2>What is Simdent?</h2>
+        <p>Simdent is a collection of interactive simulations that turn hard-to-picture physics concepts into something you can see and control. Instead of only reading about a idea, you change a value and watch the result.</p>
+      </section>
+
+      <section class="block">
+        <h2>How it works</h2>
+        <ul>
+          <li>Every concept has its own page with one focused simulation.</li>
+          <li>Sliders let you change values such as speed and angle.</li>
+          <li>A reset button returns the simulation to its starting state.</li>
+          <li>Pages work on both phones and computers.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Who it is for</h2>
+        <p>Students in Class 11 and Class 12, and anyone who wants a clear, visual way to understand a topic before or after reading the textbook.</p>
+      </section>
+
+      <section class="block">
+        <h2>What we cover</h2>
+        <p>We are starting with Class 11 Physics, followed by Class 12 Physics. Chemistry is planned for later. All content is currently in English.</p>
+      </section>
+
+      <section class="block">
+        <h2>Our approach</h2>
+        <p>We keep each simulation simple on purpose. One concept, a few controls, and a clear result make it easier to learn than a screen full of options.</p>
+      </section>
+
+      <section class="block">
+        <h2>The company</h2>
+        <p>Simdent is a product of Interactive Web Designing Pvt. Ltd. To get in touch, visit the Contact page from the menu.</p>
+      </section>
+    </div>
+  </div>
 
   <footer>
     <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
   </footer>
+
+  <script src="homescript.js"></script>
 </body>
 </html>

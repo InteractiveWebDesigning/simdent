@@ -24,9 +24,12 @@ The content is currently in English only.
 ## Project Structure
 
 ```
-index.html            Homepage
-homestyle.css         Homepage styles
-homescript.js         Homepage scripts
+index.html            Homepage with class chooser
+about.html            About page
+contact.html          Contact page with email pop-up
+terms.html            Terms and Conditions
+style.css             Shared styles
+homescript.js         Shared script (menu, class chooser, pop-up)
 logo.svg              Project logo
 class11/
   ch3-motion-in-a-plane/   Chapter folder (simulation pages to be added)

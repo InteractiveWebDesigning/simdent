@@ -14,18 +14,25 @@
       <img src="logo.svg" alt="" width="40" height="40">
       <span>Simdent</span>
     </a>
-    <nav>
-      <a href="index.html#classes">Classes</a>
-      <a href="about.html">About</a>
-      <a href="contact.html" aria-current="page">Contact</a>
-    </nav>
+    <div class="menu-wrap">
+      <button id="menu-toggle" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+      <ul id="site-menu" class="menu" hidden>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="terms.html">Terms and Conditions</a></li>
+      </ul>
+    </div>
   </header>
 
-  <section class="page-hero">
-    <h1>Contact us</h1>
-    <p>Questions, feedback, or partnership ideas? Reach out by email.</p>
-    <p style="margin-top:24px"><button class="btn" id="open-contact" type="button">Show email</button></p>
-  </section>
+  <div class="page-body">
+    <section class="page-hero">
+      <h1>Contact us</h1>
+      <p>Questions, feedback, or partnership ideas? Reach out by email.</p>
+      <p style="margin-top:24px"><button class="btn" id="open-contact" type="button">Show email</button></p>
+    </section>
+  </div>
 
   <div class="modal open" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
     <div class="modal-box">
@@ -40,22 +47,6 @@
     <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
   </footer>
 
-  <script>
-    (function () {
-      var modal = document.getElementById("contact-modal");
-      var openBtn = document.getElementById("open-contact");
-
-      function open() { modal.classList.add("open"); }
-      function close() { modal.classList.remove("open"); }
-
-      openBtn.addEventListener("click", open);
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal || e.target.hasAttribute("data-close")) close();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") close();
-      });
-    })();
-  </script>
+  <script src="homescript.js"></script>
 </body>
 </html>
