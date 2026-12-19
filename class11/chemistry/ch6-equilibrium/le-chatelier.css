@@ -105,7 +105,7 @@
 
 .equation { margin: 4px 0 2px; text-align: center; font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 700; }
 .heat { margin: 0 0 12px; text-align: center; color: var(--muted); font-size: 0.9rem; }
-.status { margin: 0; color: #f0b429; font-size: 0.85rem; }
+.status { margin: 0; color: #93c5fd; font-size: 0.85rem; }
 .status:empty { display: none; }
 
 .sim-editor { width: 100%; max-width: 760px; margin: 0 auto; }

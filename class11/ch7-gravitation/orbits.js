@@ -147,7 +147,7 @@
     var plX = cx + cfg.f * sim.x * scale;
     var plY = cy - cfg.f * sim.y * scale;
 
-    ctx.fillStyle = '#ffe29a';
+    ctx.fillStyle = '#f3f7ff';
     ctx.beginPath();
     ctx.arc(starX, starY, 6 + 4 * Math.cbrt(cfg.M), 0, Math.PI * 2);
     ctx.fill();
