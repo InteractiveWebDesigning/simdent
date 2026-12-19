@@ -98,3 +98,42 @@ a.card:focus-visible { outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .aurora i { animation: none; }
 }
+
+/* Green aurora in the title bar */
+.aurora i:nth-child(1) {
+  width: 100vw;
+  height: 30vh;
+  left: -4vw;
+  top: -12vh;
+  background: linear-gradient(90deg, #059669, #34d399, #10b981);
+  opacity: 0.6;
+}
+
+.site-header {
+  background: rgba(10, 10, 10, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.35) 30%, rgba(16, 185, 129, 0.15) 60%, rgba(6, 182, 212, 0.3) 85%, rgba(6, 182, 212, 0) 100%);
+  background-size: 200% 100%;
+  animation: title-aurora 10s ease-in-out infinite alternate;
+}
+
+.site-header > * { position: relative; z-index: 1; }
+
+@keyframes title-aurora {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before { animation: none; }
+}

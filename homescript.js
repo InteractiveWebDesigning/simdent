@@ -107,7 +107,8 @@
   }
 
   /* Rotating sphere of blue dots behind the homepage title.
-     It follows the mouse on computers and the last touch on phones. */
+     The sphere stays in the centre. While the pointer hovers (or a finger
+     touches) the top section, every dot is drawn toward that point. */
   function initSphere() {
     var canvas = document.getElementById('sphere');
     if (!canvas || !canvas.getContext) return;
@@ -117,11 +118,13 @@
     var COUNT = 720;
     var golden = Math.PI * (3 - Math.sqrt(5));
     var points = [];
+    var seeds = [];
     for (var i = 0; i < COUNT; i++) {
       var y = 1 - (i / (COUNT - 1)) * 2;
       var radius = Math.sqrt(1 - y * y);
       var theta = golden * i;
       points.push([Math.cos(theta) * radius, y, Math.sin(theta) * radius]);
+      seeds.push(0.86 + 0.14 * ((i * 0.6180339887) % 1));
     }
 
     var tilt = 0.4;
@@ -131,12 +134,13 @@
     var w = 0;
     var h = 0;
     var dpr = 1;
-    var cx = 0;
-    var cy = 0;
     var tx = 0;
     var ty = 0;
-    var ready = false;
-    var following = false;
+    var sx = 0;
+    var sy = 0;
+    var focus = 0;
+    var active = false;
+    var holdTimer = null;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function limit(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
@@ -148,14 +152,12 @@
       h = rect.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      if (!following) {
-        tx = w / 2;
-        ty = h / 2;
-      }
-      if (!ready) {
-        cx = tx;
-        cy = ty;
-        ready = true;
+    }
+
+    function clearHold() {
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
       }
     }
 
@@ -163,28 +165,39 @@
       var rect = hero.getBoundingClientRect();
       tx = limit(event.clientX - rect.left, 0, w);
       ty = limit(event.clientY - rect.top, 0, h);
-      following = true;
+      if (!active) {
+        sx = tx;
+        sy = ty;
+      }
+      active = true;
+      clearHold();
       if (reduced) {
-        cx = tx;
-        cy = ty;
+        sx = tx;
+        sy = ty;
+        focus = 1;
         draw();
       }
     }
 
     function release() {
-      following = false;
-      tx = w / 2;
-      ty = h / 2;
+      active = false;
+      clearHold();
       if (reduced) {
-        cx = tx;
-        cy = ty;
+        focus = 0;
         draw();
       }
+    }
+
+    function releaseLater(ms) {
+      clearHold();
+      holdTimer = setTimeout(release, ms);
     }
 
     function draw() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
+      var cx = w / 2;
+      var cy = h / 2;
       var R = Math.min(w, h * 1.15) * 0.4;
       var cosA = Math.cos(angle);
       var sinA = Math.sin(angle);
@@ -197,6 +210,12 @@
         var z2 = p[1] * sinT + z * cosT;
         var depth = (z2 + 1) / 2;
 
+        var X = cx + x * R;
+        var Y = cy + y2 * R;
+        var pull = focus * seeds[k];
+        X += (sx - X) * pull;
+        Y += (sy - Y) * pull;
+
         var r = Math.round(30 + 4 * depth);
         var g = Math.round(70 + 130 * depth);
         var b = Math.round(200 + 45 * depth);
@@ -204,15 +223,16 @@
 
         ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
         ctx.beginPath();
-        ctx.arc(cx + x * R, cy + y2 * R, 0.8 + 1.9 * depth, 0, Math.PI * 2);
+        ctx.arc(X, Y, 0.8 + 1.9 * depth, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     function frame() {
       angle += 0.004;
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
+      focus += ((active ? 1 : 0) - focus) * 0.07;
+      sx += (tx - sx) * 0.2;
+      sy += (ty - sy) * 0.2;
       draw();
       requestAnimationFrame(frame);
     }
@@ -223,6 +243,12 @@
       if (event.pointerType === 'mouse' || event.buttons) aim(event);
     });
     hero.addEventListener('pointerdown', aim);
+    hero.addEventListener('pointerup', function (event) {
+      if (event.pointerType !== 'mouse') releaseLater(1200);
+    });
+    hero.addEventListener('pointercancel', function () {
+      releaseLater(500);
+    });
     hero.addEventListener('pointerleave', function (event) {
       if (event.pointerType === 'mouse') release();
     });
