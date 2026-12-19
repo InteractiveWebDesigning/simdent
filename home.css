@@ -1,6 +1,6 @@
 /* SimDent homepage extras. Copyright Interactive Web Designing Pvt. Ltd. */
 
-/* Aurora background */
+/* Aurora background: blue and green */
 .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 
 .aurora i {
@@ -13,24 +13,25 @@
 }
 
 .aurora i:nth-child(1) {
-  width: 70vw; height: 36vh; left: -12vw; top: -6vh;
-  background: linear-gradient(90deg, #10b981, #06b6d4);
+  width: 100vw; height: 30vh; left: -4vw; top: -12vh;
+  background: linear-gradient(90deg, #059669, #34d399, #10b981);
+  opacity: 0.6;
   animation: aurora-a 18s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(2) {
   width: 60vw; height: 32vh; right: -14vw; top: 8vh;
-  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
   animation: aurora-b 22s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(3) {
   width: 80vw; height: 30vh; left: 6vw; top: 34vh;
-  background: linear-gradient(90deg, #34d399, #38bdf8);
+  background: linear-gradient(90deg, #34d399, #3b82f6);
   opacity: 0.3;
   animation: aurora-c 26s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(4) {
   width: 50vw; height: 40vh; left: 30vw; bottom: -12vh;
-  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  background: linear-gradient(90deg, #3b82f6, #10b981);
   opacity: 0.26;
   animation: aurora-d 20s ease-in-out infinite alternate;
 }
@@ -50,6 +51,32 @@
 @keyframes aurora-d {
   from { transform: translate3d(0, 0, 0) rotate(4deg) scale(1); }
   to { transform: translate3d(-18vw, -10vh, 0) rotate(-6deg) scale(1.35); }
+}
+
+/* Title bar: glass with a blue and green glow, no divider line */
+.site-header {
+  background: rgba(10, 10, 10, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.35) 25%, rgba(59, 130, 246, 0.3) 65%, rgba(59, 130, 246, 0) 100%);
+  background-size: 200% 100%;
+  animation: title-aurora 10s ease-in-out infinite alternate;
+}
+
+.site-header > * { position: relative; z-index: 1; }
+
+@keyframes title-aurora {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
 }
 
 /* Hero with the dot sphere */
@@ -86,67 +113,50 @@
 
 .hero p { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95); }
 
+/* Simulations: one scrollable row per subject */
+.subject-title {
+  margin: 0 0 8px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cards {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 10px 4px 18px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+.cards > .card {
+  flex: 0 0 min(290px, 78vw);
+  scroll-snap-align: start;
+}
+
 a.card { display: block; color: inherit; text-decoration: none; }
 a.card:focus-visible { outline-offset: 4px; }
+
+.empty {
+  padding: 4px 0 0;
+  background: transparent;
+  border: 0;
+}
+
+footer { border-top: 0; }
 
 @media (max-width: 600px) {
   .hero { min-height: 480px; padding: 60px 5vw; }
   .aurora i { filter: blur(50px); }
   main { padding: 36px 4vw 24px; }
+  .cards { gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aurora i { animation: none; }
-}
-
-/* Green aurora in the title bar */
-.aurora i:nth-child(1) {
-  width: 100vw;
-  height: 30vh;
-  left: -4vw;
-  top: -12vh;
-  background: linear-gradient(90deg, #059669, #34d399, #10b981);
-  opacity: 0.6;
-}
-
-.site-header {
-  background: rgba(10, 10, 10, 0.25);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(52, 211, 153, 0.3);
-}
-
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.35) 30%, rgba(16, 185, 129, 0.15) 60%, rgba(6, 182, 212, 0.3) 85%, rgba(6, 182, 212, 0) 100%);
-  background-size: 200% 100%;
-  animation: title-aurora 10s ease-in-out infinite alternate;
-}
-
-.site-header > * { position: relative; z-index: 1; }
-
-@keyframes title-aurora {
-  from { background-position: 0% 0; }
-  to { background-position: 100% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
   .site-header::before { animation: none; }
 }
-
-/* Blue and green aurora, gold edge on the title bar */
-.aurora i:nth-child(1) { background: linear-gradient(90deg, #059669, #34d399, #10b981); }
-.aurora i:nth-child(2) { background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa); }
-.aurora i:nth-child(3) { background: linear-gradient(90deg, #10b981, #3b82f6); }
-.aurora i:nth-child(4) { background: linear-gradient(90deg, #1d4ed8, #22c55e); }
-
-.site-header::before {
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.35) 25%, rgba(59, 130, 246, 0.3) 60%, rgba(37, 99, 235, 0.25) 85%, rgba(37, 99, 235, 0) 100%);
-  background-size: 200% 100%;
-}
-
-.site-header { border-bottom-color: rgba(212, 175, 55, 0.45); }
