@@ -1,0 +1,190 @@
+// Simple pendulum simulation. Copyright Interactive Web Designing Pvt. Ltd.
+(function () {
+  'use strict';
+
+  var canvas = document.getElementById('sim');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width;
+  var H = canvas.height;
+  var PX = W / 2;
+  var PY = 60;
+  var STEP = 1 / 240;
+  var DEFAULTS = { length: 1, angle: 30, gravity: 9.8 };
+
+  var state = 'idle';
+  var loopId = 0;
+  var theta = 0;
+  var omega = 0;
+  var t = 0;
+  var lastCross = null;
+  var measured = null;
+  var cfg = null;
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function byId(id) { return document.getElementById(id); }
+  function setText(id, text) { byId(id).textContent = text; }
+
+  function val(id) {
+    var range = byId(id);
+    var n = parseFloat(byId(id + '-num').value);
+    if (!isFinite(n)) return parseFloat(range.value);
+    return clamp(n, parseFloat(range.min), parseFloat(range.max));
+  }
+
+  function setValue(id, v) {
+    byId(id).value = v;
+    byId(id + '-num').value = v;
+  }
+
+  function bind(id) {
+    var range = byId(id);
+    var num = byId(id + '-num');
+    range.addEventListener('input', function () {
+      num.value = range.value;
+      changed();
+    });
+    num.addEventListener('input', function () {
+      var n = parseFloat(num.value);
+      if (isFinite(n)) {
+        range.value = clamp(n, parseFloat(range.min), parseFloat(range.max));
+        changed();
+      }
+    });
+    num.addEventListener('change', function () {
+      setValue(id, val(id));
+      changed();
+    });
+  }
+
+  function compute() {
+    var L = val('length');
+    var g = val('gravity');
+    return { L: L, g: g, a0: val('angle') * Math.PI / 180, T0: 2 * Math.PI * Math.sqrt(L / g) };
+  }
+
+  function rodPx(L) { return 70 + (L - 0.2) / 4.8 * 270; }
+
+  function step(dt) {
+    var k = cfg.g / cfg.L;
+    function acc(th) { return -k * Math.sin(th); }
+    var k1t = omega;
+    var k1w = acc(theta);
+    var k2t = omega + 0.5 * dt * k1w;
+    var k2w = acc(theta + 0.5 * dt * k1t);
+    var k3t = omega + 0.5 * dt * k2w;
+    var k3w = acc(theta + 0.5 * dt * k2t);
+    var k4t = omega + dt * k3w;
+    var k4w = acc(theta + dt * k3t);
+    theta += dt / 6 * (k1t + 2 * k2t + 2 * k3t + k4t);
+    omega += dt / 6 * (k1w + 2 * k2w + 2 * k3w + k4w);
+    t += dt;
+  }
+
+  function draw() {
+    ctx.fillStyle = '#0b0b0b';
+    ctx.fillRect(0, 0, W, H);
+
+    var len = rodPx(cfg.L);
+    var th = state === 'idle' ? cfg.a0 : theta;
+    var bx = PX + len * Math.sin(th);
+    var by = PY + len * Math.cos(th);
+
+    ctx.strokeStyle = '#4a4a4a';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(PX, PY);
+    ctx.lineTo(PX, PY + len + 34);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = '#6b6b6b';
+    ctx.beginPath();
+    ctx.arc(PX, PY, 48, Math.min(Math.PI / 2, Math.PI / 2 - th), Math.max(Math.PI / 2, Math.PI / 2 - th));
+    ctx.stroke();
+
+    ctx.fillStyle = '#3a3a3a';
+    ctx.fillRect(PX - 70, PY - 10, 140, 10);
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(PX, PY);
+    ctx.lineTo(bx, by);
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(bx, by, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(PX, PY, 4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function readouts() {
+    var th = state === 'idle' ? cfg.a0 : theta;
+    setText('out-period', cfg.T0.toFixed(3) + ' s');
+    setText('out-freq', (1 / cfg.T0).toFixed(3) + ' Hz');
+    setText('out-measured', measured === null ? '–' : measured.toFixed(3) + ' s');
+    setText('out-angle', (th * 180 / Math.PI).toFixed(1) + '°');
+    setText('out-now', t.toFixed(2) + ' s');
+  }
+
+  function changed() {
+    loopId++;
+    state = 'idle';
+    cfg = compute();
+    theta = cfg.a0;
+    omega = 0;
+    t = 0;
+    lastCross = null;
+    measured = null;
+    readouts();
+    draw();
+  }
+
+  function start() {
+    loopId++;
+    var id = loopId;
+    cfg = compute();
+    theta = cfg.a0;
+    omega = 0;
+    t = 0;
+    lastCross = null;
+    measured = null;
+    state = 'running';
+    var last = performance.now();
+    var acc = 0;
+
+    function frame(now) {
+      if (id !== loopId || state !== 'running') return;
+      acc += clamp((now - last) / 1000, 0, 0.05);
+      last = now;
+      while (acc >= STEP) {
+        var prev = theta;
+        step(STEP);
+        acc -= STEP;
+        if (prev < 0 && theta >= 0) {
+          if (lastCross !== null) measured = t - lastCross;
+          lastCross = t;
+        }
+      }
+      readouts();
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function reset() {
+    Object.keys(DEFAULTS).forEach(function (id) { setValue(id, DEFAULTS[id]); });
+    changed();
+  }
+
+  Object.keys(DEFAULTS).forEach(bind);
+  byId('start').addEventListener('click', start);
+  byId('reset').addEventListener('click', reset);
+  changed();
+})();

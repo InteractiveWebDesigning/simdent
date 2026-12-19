@@ -1,0 +1,58 @@
+/* Simple pendulum styles. Copyright Interactive Web Designing Pvt. Ltd. */
+
+.sim-head { text-align: center; padding: 56px 6vw 16px; }
+.crumb { margin: 0 0 8px; color: var(--dim); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.sim-head h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; }
+.lead { max-width: 640px; margin: 0 auto; color: var(--muted); }
+
+.sim-layout {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 5vw 70px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .sim-layout { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+}
+
+.stage, .controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.controls { padding: 20px; }
+.controls h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.hint { margin: 0 0 18px; color: var(--dim); font-size: 0.85rem; }
+.note { margin: 14px 2px 0; color: var(--dim); font-size: 0.85rem; }
+
+.stage canvas { display: block; width: 100%; height: auto; background: #0b0b0b; border-radius: 10px; }
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+.readout { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.readout span { display: block; color: var(--dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.readout strong { font-size: 1.1rem; }
+
+.ctrl { margin-bottom: 18px; }
+.ctrl label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem; }
+.ctrl .row { display: flex; align-items: center; gap: 10px; }
+.ctrl input[type=range] { flex: 1; min-width: 0; accent-color: #ffffff; }
+.ctrl input[type=number] {
+  width: 92px;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.buttons { display: flex; gap: 10px; margin-top: 6px; }
+.buttons .btn { flex: 1; text-align: center; }
+.btn-start { background: #f2f2f2; color: #0a0a0a; border-color: #f2f2f2; }
+.btn-start:hover { background: #d9d9d9; border-color: #d9d9d9; }
