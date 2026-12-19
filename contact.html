@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Simdent by Interactive Web Designing Pvt. Ltd.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <title>Contact: Simdent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="logo.svg" alt="" width="40" height="40">
+      <span>Simdent</span>
+    </a>
+    <nav>
+      <a href="index.html#classes">Classes</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <h1>Contact us</h1>
+    <p>Questions, feedback, or partnership ideas? Reach out by email.</p>
+    <p style="margin-top:24px"><button class="btn" id="open-contact" type="button">Show email</button></p>
+  </section>
+
+  <div class="modal open" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="modal-box">
+      <button class="modal-close" type="button" aria-label="Close" data-close>&times;</button>
+      <h2 id="contact-title">Email us</h2>
+      <p>Write to us at the address below.</p>
+      <a class="email" href="mailto:interactivewebdesiging@proton.me">interactivewebdesiging@proton.me</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var modal = document.getElementById("contact-modal");
+      var openBtn = document.getElementById("open-contact");
+
+      function open() { modal.classList.add("open"); }
+      function close() { modal.classList.remove("open"); }
+
+      openBtn.addEventListener("click", open);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal || e.target.hasAttribute("data-close")) close();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") close();
+      });
+    })();
+  </script>
+</body>
+</html>
