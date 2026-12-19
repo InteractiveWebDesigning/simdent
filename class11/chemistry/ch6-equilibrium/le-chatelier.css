@@ -1,0 +1,80 @@
+/* Le Chatelier styles. Copyright Interactive Web Designing Pvt. Ltd. */
+
+.sim-head { text-align: center; padding: 56px 6vw 16px; }
+.crumb { margin: 0 0 8px; color: var(--dim); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.sim-head h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; }
+.lead { max-width: 700px; margin: 0 auto; color: var(--muted); }
+
+.sim-layout {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 5vw 70px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+  .sim-layout { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+}
+
+.stage, .controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.controls { padding: 20px; }
+.controls h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.controls h2.sub { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.hint { margin: 0 0 12px; color: var(--dim); font-size: 0.85rem; }
+.note { margin: 14px 2px 0; color: var(--dim); font-size: 0.85rem; }
+
+.equation { margin: 4px 0 2px; text-align: center; font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 700; }
+.heat { margin: 0 0 12px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+.stage canvas { display: block; width: 100%; height: auto; background: #0b0b0b; border-radius: 10px; }
+
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.readout { padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.readout.wide { grid-column: 1 / -1; }
+.readout span { display: block; color: var(--dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.readout strong { font-size: 1.05rem; }
+
+.eq-grid { display: grid; grid-template-columns: 58px 1fr 84px; gap: 8px; margin-bottom: 4px; }
+.eq-head { margin-bottom: 8px; color: var(--dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.eq-role { margin: 8px 0 3px; color: var(--muted); font-size: 0.8rem; }
+
+.controls input[type=number],
+.controls input[type=text],
+.controls select {
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.controls select { width: 100%; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.two input { width: 100%; }
+
+.status { min-height: 1.4em; margin: 6px 0 0; color: #f0b429; font-size: 0.85rem; }
+
+.ctrl { margin-bottom: 18px; }
+.ctrl label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem; }
+.ctrl .row { display: flex; align-items: center; gap: 10px; }
+.ctrl input[type=range] { flex: 1; min-width: 0; accent-color: #ffffff; }
+.ctrl .row input[type=number] { width: 96px; }
+.ctrl .row select { flex: 1; width: auto; }
+
+.buttons { display: flex; gap: 10px; margin-top: 6px; }
+.buttons.small { margin-top: 10px; }
+.buttons .btn { flex: 1; text-align: center; }
+.btn-start { background: #f2f2f2; color: #0a0a0a; border-color: #f2f2f2; }
+.btn-start:hover { background: #d9d9d9; border-color: #d9d9d9; }

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='Le Chatelier principle simulation for Class 11 Chemistry.'>
+  <link rel='icon' href='../../../logo.svg' type='image/svg+xml'>
+  <title>Le Chatelier's Principle: Simdent</title>
+  <link rel='stylesheet' href='../../../style.css?v=2'>
+  <link rel='stylesheet' href='le-chatelier.css'>
+</head>
+<body>
+  <header class='site-header'>
+    <a href='../../../index.html' class='brand'>
+      <img src='../../../logo.svg' alt='' width='40' height='40'>
+      <span>Simdent</span>
+    </a>
+    <div class='menu-wrap'>
+      <button id='menu-toggle' class='menu-btn' type='button' aria-label='Open menu' aria-expanded='false' aria-controls='site-menu'>
+        <svg width='22' height='22' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><circle cx='12' cy='5' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='12' cy='19' r='2'/></svg>
+      </button>
+      <ul id='site-menu' class='menu' hidden>
+        <li><a href='../../../about.html?v=2'>About</a></li>
+        <li><a href='../../../contact.html?v=2'>Contact</a></li>
+        <li><a href='../../../terms.html?v=2'>Terms and Conditions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class='page-body'>
+    <section class='sim-head'>
+      <p class='crumb'>Class 11 · Chemistry · Equilibrium</p>
+      <h1>Le Chatelier's Principle</h1>
+      <p class='lead'>Start a reaction, wait for equilibrium, then disturb it. Add or remove a species, change the temperature, or change the volume, and watch which way the equilibrium shifts. You can also edit the equation.</p>
+    </section>
+
+    <section class='sim-layout'>
+      <div class='stage'>
+        <p class='equation' id='equation'></p>
+        <p class='heat' id='heat'></p>
+        <canvas id='sim' width='800' height='450' role='img' aria-label='Concentration against time chart'></canvas>
+        <div class='readouts'>
+          <div class='readout'><span>Kc at this temperature</span><strong id='out-k'>0</strong></div>
+          <div class='readout'><span>Reaction quotient Q</span><strong id='out-q'>0</strong></div>
+          <div class='readout wide'><span>What happens</span><strong id='out-shift'>0</strong></div>
+        </div>
+        <p class='note'>All species are treated as gases in a closed container. If Q is smaller than Kc the reaction moves toward products, and if Q is larger it moves toward reactants.</p>
+      </div>
+
+      <aside class='controls'>
+        <h2>Reaction</h2>
+
+        <div class='ctrl'>
+          <label for='preset'>Choose a reaction</label>
+          <select id='preset'>
+            <option value='haber'>N2 + 3H2 ⇌ 2NH3 (Haber process)</option>
+            <option value='contact'>2SO2 + O2 ⇌ 2SO3 (Contact process)</option>
+            <option value='no'>N2 + O2 ⇌ 2NO</option>
+            <option value='pcl5'>PCl5 ⇌ PCl3 + Cl2</option>
+            <option value='hi'>H2 + I2 ⇌ 2HI</option>
+            <option value='custom'>Custom (edit below)</option>
+          </select>
+        </div>
+
+        <p class='hint'>Edit the equation: coefficient, name and starting moles. Use a coefficient of 0 to leave a species out.</p>
+
+        <div class='eq-grid eq-head'><span>Coef.</span><span>Species</span><span>Start (mol)</span></div>
+        <div class='eq-role'>Reactant 1</div>
+        <div class='eq-grid'><input type='number' id='co-0' min='0' max='6' step='1' value='1' aria-label='Reactant 1 coefficient'><input type='text' id='nm-0' value='N2' maxlength='12' aria-label='Reactant 1 name'><input type='number' id='mo-0' min='0' step='any' value='1' aria-label='Reactant 1 starting moles'></div>
+        <div class='eq-role'>Reactant 2</div>
+        <div class='eq-grid'><input type='number' id='co-1' min='0' max='6' step='1' value='3' aria-label='Reactant 2 coefficient'><input type='text' id='nm-1' value='H2' maxlength='12' aria-label='Reactant 2 name'><input type='number' id='mo-1' min='0' step='any' value='3' aria-label='Reactant 2 starting moles'></div>
+        <div class='eq-role'>Product 1</div>
+        <div class='eq-grid'><input type='number' id='co-2' min='0' max='6' step='1' value='2' aria-label='Product 1 coefficient'><input type='text' id='nm-2' value='NH3' maxlength='12' aria-label='Product 1 name'><input type='number' id='mo-2' min='0' step='any' value='0' aria-label='Product 1 starting moles'></div>
+        <div class='eq-role'>Product 2</div>
+        <div class='eq-grid'><input type='number' id='co-3' min='0' max='6' step='1' value='0' aria-label='Product 2 coefficient'><input type='text' id='nm-3' value='' maxlength='12' aria-label='Product 2 name'><input type='number' id='mo-3' min='0' step='any' value='0' aria-label='Product 2 starting moles'></div>
+
+        <div class='two'>
+          <div class='ctrl'>
+            <label for='dh'>ΔH (kJ, negative = exothermic)</label>
+            <input type='number' id='dh' step='any' value='-92' placeholder='e.g. -92'>
+          </div>
+          <div class='ctrl'>
+            <label for='k0'>Kc at 500 K</label>
+            <input type='number' id='k0' min='0' step='any' value='0.5' placeholder='e.g. 0.5'>
+          </div>
+        </div>
+
+        <p class='status' id='status' role='status'></p>
+
+        <h2 class='sub'>Disturb the equilibrium</h2>
+
+        <div class='ctrl'>
+          <label for='temp-num'>Temperature (K)</label>
+          <div class='row'>
+            <input type='range' id='temp' min='300' max='1000' step='5' value='500' aria-label='Temperature slider'>
+            <input type='number' id='temp-num' min='300' max='1000' step='any' value='500' placeholder='300 to 1000'>
+          </div>
+        </div>
+
+        <div class='ctrl'>
+          <label for='vol-num'>Volume (L), smaller volume means higher pressure</label>
+          <div class='row'>
+            <input type='range' id='vol' min='0.5' max='5' step='0.1' value='1' aria-label='Volume slider'>
+            <input type='number' id='vol-num' min='0.5' max='5' step='any' value='1' placeholder='0.5 to 5'>
+          </div>
+        </div>
+
+        <div class='ctrl'>
+          <label for='dist-species'>Add or remove a species</label>
+          <div class='row'>
+            <select id='dist-species' aria-label='Species to add or remove'></select>
+            <input type='number' id='dist-amt' min='0' step='any' value='0.5' placeholder='mol' aria-label='Amount in moles'>
+          </div>
+          <div class='buttons small'>
+            <button class='btn' id='add' type='button'>Add</button>
+            <button class='btn' id='remove' type='button'>Remove</button>
+          </div>
+        </div>
+
+        <div class='buttons'>
+          <button class='btn btn-start' id='start' type='button'>Start</button>
+          <button class='btn' id='reset' type='button'>Reset</button>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
+  </footer>
+
+  <script src='../../../homescript.js?v=3'></script>
+  <script src='le-chatelier.js'></script>
+</body>
+</html>
