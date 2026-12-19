@@ -91,3 +91,14 @@
   }
   .ctrl input[type=number], .controls select { min-height: 42px; }
 }
+
+/* Gold accents */
+.crumb { color: var(--gold); }
+.readout strong { color: var(--gold-soft); }
+.stage, .controls { border-color: rgba(212, 175, 55, 0.25); }
+.ctrl input[type=range] { accent-color: var(--gold); }
+.btn-start { background: var(--gold); color: #0a0a0a; border-color: var(--gold); }
+.btn-start:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: #0a0a0a; }
+.back:hover { border-color: var(--gold); color: var(--gold-soft); }
+.chip:hover { border-color: var(--gold); }
+.arrow.new { color: var(--gold-soft); text-shadow: 0 0 10px rgba(241, 215, 122, 0.9); }

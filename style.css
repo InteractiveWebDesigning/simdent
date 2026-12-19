@@ -485,3 +485,46 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .modal-box { padding: 28px 20px; }
   footer { padding: 22px 4vw; }
 }
+
+/* Gold accents */
+:root {
+  --gold: #d4af37;
+  --gold-soft: #f1d77a;
+  --gold-deep: #b8921f;
+}
+
+:focus-visible { outline-color: var(--gold-soft); }
+
+.site-header { border-bottom-color: rgba(212, 175, 55, 0.35); }
+.menu a:hover,
+.menu a[aria-current='page'] { color: var(--gold-soft); }
+
+.chooser-label { color: var(--gold-soft); }
+.seg button.active { background: var(--gold); color: #0a0a0a; border-color: var(--gold); }
+
+.btn:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+.view-title { padding-left: 14px; border-left: 4px solid var(--gold); }
+.subject-title { border-bottom-color: rgba(212, 175, 55, 0.25); }
+
+.card:hover { border-color: rgba(212, 175, 55, 0.6); }
+.card .tag { background: rgba(212, 175, 55, 0.16); color: var(--gold-soft); }
+.status::before { background: var(--gold); }
+
+.page-hero h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 14px auto 0;
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+.block h2 { color: var(--gold-soft); }
+
+.modal-box { border-color: rgba(212, 175, 55, 0.45); }
+.email { border-color: rgba(212, 175, 55, 0.5); }
+.email:hover { border-color: var(--gold); }
+
+footer { border-top-color: rgba(212, 175, 55, 0.25); }

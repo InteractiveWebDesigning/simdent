@@ -137,3 +137,16 @@ a.card:focus-visible { outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .site-header::before { animation: none; }
 }
+
+/* Blue and green aurora, gold edge on the title bar */
+.aurora i:nth-child(1) { background: linear-gradient(90deg, #059669, #34d399, #10b981); }
+.aurora i:nth-child(2) { background: linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa); }
+.aurora i:nth-child(3) { background: linear-gradient(90deg, #10b981, #3b82f6); }
+.aurora i:nth-child(4) { background: linear-gradient(90deg, #1d4ed8, #22c55e); }
+
+.site-header::before {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.35) 25%, rgba(59, 130, 246, 0.3) 60%, rgba(37, 99, 235, 0.25) 85%, rgba(37, 99, 235, 0) 100%);
+  background-size: 200% 100%;
+}
+
+.site-header { border-bottom-color: rgba(212, 175, 55, 0.45); }

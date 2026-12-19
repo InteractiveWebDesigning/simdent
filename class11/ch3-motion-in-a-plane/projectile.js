@@ -129,7 +129,7 @@
       arrow(px(0), py(y) - 8, px(0) + 64 * Math.cos(flight.a), py(y) - 8 - 64 * Math.sin(flight.a));
     }
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#f5c542';
     ctx.beginPath();
     ctx.arc(px(x), py(y) - 8, 8, 0, Math.PI * 2);
     ctx.fill();

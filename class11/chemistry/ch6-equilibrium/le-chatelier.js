@@ -9,7 +9,7 @@
   var H = canvas.height;
 
   var SIGN = [-1, -1, 1, 1];
-  var COLORS = ['#ffffff', '#9ca3af', '#7dd3fc', '#fdba74'];
+  var COLORS = ['#f5c542', '#9ca3af', '#7dd3fc', '#fdba74'];
   var FALLBACK = ['A', 'B', 'C', 'D'];
   var T0 = 500;
   var GAS = 8.314;
