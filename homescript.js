@@ -1,12 +1,12 @@
 // Simdent shared script. Copyright Interactive Web Designing Pvt. Ltd.
 // Handles the three-dot menu, the class chooser, the contact pop-up,
-// and the scroll animation on every page. Each part runs only if the
-// elements it needs exist on the current page.
+// the homepage sphere, and the scroll animation. Each part runs only if
+// the elements it needs exist on the current page.
 
 (function () {
-  "use strict";
+  'use strict';
 
-  var STORAGE_KEY = "simdent-class";
+  var STORAGE_KEY = 'simdent-class';
 
   function readSaved() {
     try {
@@ -26,27 +26,27 @@
 
   /* Three-dot menu */
   function initMenu() {
-    var toggle = document.getElementById("menu-toggle");
-    var menu = document.getElementById("site-menu");
+    var toggle = document.getElementById('menu-toggle');
+    var menu = document.getElementById('site-menu');
     if (!toggle || !menu) return;
 
     function setOpen(open) {
       menu.hidden = !open;
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
-    toggle.addEventListener("click", function () {
+    toggle.addEventListener('click', function () {
       setOpen(menu.hidden);
     });
 
-    document.addEventListener("click", function (event) {
+    document.addEventListener('click', function (event) {
       if (menu.hidden) return;
       if (menu.contains(event.target) || toggle.contains(event.target)) return;
       setOpen(false);
     });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !menu.hidden) {
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !menu.hidden) {
         setOpen(false);
         toggle.focus();
       }
@@ -55,29 +55,29 @@
 
   /* Class chooser (homepage) */
   function initChooser() {
-    var buttons = document.querySelectorAll("[data-class-btn]");
-    var views = document.querySelectorAll("[data-class-view]");
+    var buttons = document.querySelectorAll('[data-class-btn]');
+    var views = document.querySelectorAll('[data-class-view]');
     if (!buttons.length || !views.length) return;
 
     function select(value, save) {
-      if (value !== "11" && value !== "12") value = "11";
+      if (value !== '11' && value !== '12') value = '11';
 
       views.forEach(function (view) {
-        view.hidden = view.getAttribute("data-class-view") !== value;
+        view.hidden = view.getAttribute('data-class-view') !== value;
       });
 
       buttons.forEach(function (button) {
-        var active = button.getAttribute("data-class-btn") === value;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", active ? "true" : "false");
+        var active = button.getAttribute('data-class-btn') === value;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
 
       if (save) writeSaved(value);
     }
 
     buttons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        select(button.getAttribute("data-class-btn"), true);
+      button.addEventListener('click', function () {
+        select(button.getAttribute('data-class-btn'), true);
       });
     });
 
@@ -86,38 +86,117 @@
 
   /* Contact pop-up */
   function initModal() {
-    var modal = document.getElementById("contact-modal");
-    var openButton = document.getElementById("open-contact");
+    var modal = document.getElementById('contact-modal');
+    var openButton = document.getElementById('open-contact');
     if (!modal) return;
 
-    function open() { modal.classList.add("open"); }
-    function close() { modal.classList.remove("open"); }
+    function open() { modal.classList.add('open'); }
+    function close() { modal.classList.remove('open'); }
 
-    if (openButton) openButton.addEventListener("click", open);
+    if (openButton) openButton.addEventListener('click', open);
 
-    modal.addEventListener("click", function (event) {
-      if (event.target === modal || event.target.hasAttribute("data-close")) {
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal || event.target.hasAttribute('data-close')) {
         close();
       }
     });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") close();
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') close();
     });
+  }
+
+  /* Rotating sphere of blue dots behind the homepage title */
+  function initSphere() {
+    var canvas = document.getElementById('sphere');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+
+    var COUNT = 720;
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    var points = [];
+    for (var i = 0; i < COUNT; i++) {
+      var y = 1 - (i / (COUNT - 1)) * 2;
+      var radius = Math.sqrt(1 - y * y);
+      var theta = golden * i;
+      points.push([Math.cos(theta) * radius, y, Math.sin(theta) * radius]);
+    }
+
+    var tilt = 0.4;
+    var cosT = Math.cos(tilt);
+    var sinT = Math.sin(tilt);
+    var angle = 0;
+    var size = 0;
+    var dpr = 1;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      size = rect.width;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+    }
+
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, size, size);
+      var R = size * 0.42;
+      var c = size / 2;
+      var cosA = Math.cos(angle);
+      var sinA = Math.sin(angle);
+
+      for (var k = 0; k < points.length; k++) {
+        var p = points[k];
+        var x = p[0] * cosA + p[2] * sinA;
+        var z = -p[0] * sinA + p[2] * cosA;
+        var y2 = p[1] * cosT - z * sinT;
+        var z2 = p[1] * sinT + z * cosT;
+        var depth = (z2 + 1) / 2;
+
+        var r = Math.round(30 + 4 * depth);
+        var g = Math.round(70 + 130 * depth);
+        var b = Math.round(200 + 45 * depth);
+        var alpha = (0.14 + 0.86 * depth).toFixed(2);
+
+        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+        ctx.beginPath();
+        ctx.arc(c + x * R, c + y2 * R, 0.8 + 1.9 * depth, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function frame() {
+      angle += 0.004;
+      draw();
+      requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', function () {
+      resize();
+      if (reduced) draw();
+    });
+
+    if (reduced) {
+      draw();
+    } else {
+      requestAnimationFrame(frame);
+    }
   }
 
   /* Scroll animation */
   function initReveal() {
-    var items = document.querySelectorAll(".card, .block");
+    var items = document.querySelectorAll('.card, .block');
     if (!items.length) return;
 
     items.forEach(function (item) {
-      item.classList.add("reveal");
+      item.classList.add('reveal');
     });
 
-    if (!("IntersectionObserver" in window)) {
+    if (!('IntersectionObserver' in window)) {
       items.forEach(function (item) {
-        item.classList.add("visible");
+        item.classList.add('visible');
       });
       return;
     }
@@ -126,7 +205,7 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
+            entry.target.classList.add('visible');
             observer.unobserve(entry.target);
           }
         });
@@ -142,5 +221,6 @@
   initMenu();
   initChooser();
   initModal();
+  initSphere();
   initReveal();
 })();

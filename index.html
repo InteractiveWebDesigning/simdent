@@ -1,77 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Simdent: interactive Class 11 and 12 Physics simulations for students.">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <title>Simdent: Simulations for Students</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='SimDent: interactive Class 11 and 12 Physics and Chemistry simulations for students.'>
+  <link rel='icon' href='logo.svg' type='image/svg+xml'>
+  <title>SimDent: Simulations for Students</title>
+  <link rel='stylesheet' href='style.css?v=2'>
+  <link rel='stylesheet' href='home.css'>
 </head>
 <body>
-  <header class="site-header">
-    <a href="index.html" class="brand">
-      <img src="logo.svg" alt="" width="40" height="40">
+  <header class='site-header'>
+    <a href='index.html' class='brand'>
+      <img src='logo.svg' alt='' width='40' height='40'>
       <span>Simdent</span>
     </a>
-    <div class="menu-wrap">
-      <button id="menu-toggle" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+    <div class='menu-wrap'>
+      <button id='menu-toggle' class='menu-btn' type='button' aria-label='Open menu' aria-expanded='false' aria-controls='site-menu'>
+        <svg width='22' height='22' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><circle cx='12' cy='5' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='12' cy='19' r='2'/></svg>
       </button>
-      <ul id="site-menu" class="menu" hidden>
-        <li><a href="about.html?v=2">About</a></li>
-        <li><a href="contact.html?v=2">Contact</a></li>
-        <li><a href="terms.html?v=2">Terms and Conditions</a></li>
+      <ul id='site-menu' class='menu' hidden>
+        <li><a href='about.html?v=2'>About</a></li>
+        <li><a href='contact.html?v=2'>Contact</a></li>
+        <li><a href='terms.html?v=2'>Terms and Conditions</a></li>
       </ul>
     </div>
   </header>
 
-  <section class="hero">
-    <h1>Learn physics by <span>doing</span></h1>
+  <section class='hero'>
+    <canvas id='sphere' aria-hidden='true'></canvas>
+    <h1>SimDent</h1>
     <p>Interactive simulations for Class 11 and 12 students. Change a value and watch what happens.</p>
 
-    <div class="chooser" role="group" aria-label="Choose class">
-      <span class="chooser-label">Choose class</span>
-      <div class="seg">
-        <button type="button" class="active" data-class-btn="11" aria-pressed="true">11th</button>
-        <button type="button" data-class-btn="12" aria-pressed="false">12th</button>
+    <div class='chooser' role='group' aria-label='Choose class'>
+      <span class='chooser-label'>Choose class</span>
+      <div class='seg'>
+        <button type='button' class='active' data-class-btn='11' aria-pressed='true'>11th</button>
+        <button type='button' data-class-btn='12' aria-pressed='false'>12th</button>
       </div>
     </div>
   </section>
 
-  <main id="classes">
-    <section data-class-view="11">
-      <h2 class="view-title">Class 11</h2>
+  <main id='classes'>
+    <section data-class-view='11'>
+      <h2 class='view-title'>Class 11</h2>
 
-      <div class="subject">
-        <h3 class="subject-title">Physics</h3>
-        <div class="cards">
-          <article class="card">
-            <span class="tag">Chapter 3</span>
-            <h3>Motion in a Plane</h3>
-            <p>Projectile motion with launch speed and angle controls.</p>
-            <span class="status">Coming soon</span>
-          </article>
+      <div class='subject'>
+        <h3 class='subject-title'>Physics</h3>
+        <div class='cards'>
+          <a class='card' href='class11/ch3-motion-in-a-plane/projectile.html'>
+            <span class='tag'>Motion in a Plane</span>
+            <h3>Projectile Motion</h3>
+            <p>Change speed, angle, launch height and gravity, then watch the flight.</p>
+            <span class='status'>Open simulation</span>
+          </a>
+          <a class='card' href='class11/ch13-oscillations/pendulum.html'>
+            <span class='tag'>Oscillations</span>
+            <h3>Simple Pendulum</h3>
+            <p>Swing a bob from any angle and compare the formula period with the measured one.</p>
+            <span class='status'>Open simulation</span>
+          </a>
+          <a class='card' href='class11/ch7-gravitation/orbits.html'>
+            <span class='tag'>Gravitation</span>
+            <h3>Planetary Orbits</h3>
+            <p>Set the masses and orbit, or load a planet from the solar system.</p>
+            <span class='status'>Open simulation</span>
+          </a>
         </div>
       </div>
 
-      <div class="subject">
-        <h3 class="subject-title">Chemistry</h3>
-        <p class="empty">Coming later.</p>
+      <div class='subject'>
+        <h3 class='subject-title'>Chemistry</h3>
+        <div class='cards'>
+          <a class='card' href='class11/chemistry/ch2-structure-of-atom/electron-filling.html'>
+            <span class='tag'>Structure of Atom</span>
+            <h3>Electron Filling</h3>
+            <p>Watch electrons fill orbitals one by one for any element from 1 to 54.</p>
+            <span class='status'>Open simulation</span>
+          </a>
+          <a class='card' href='class11/chemistry/ch6-equilibrium/le-chatelier.html'>
+            <span class='tag'>Equilibrium</span>
+            <h3>Le Chatelier's Principle</h3>
+            <p>Disturb an equilibrium and see which way it shifts. The equation is editable.</p>
+            <span class='status'>Open simulation</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section data-class-view="12" hidden>
-      <h2 class="view-title">Class 12</h2>
+    <section data-class-view='12' hidden>
+      <h2 class='view-title'>Class 12</h2>
 
-      <div class="subject">
-        <h3 class="subject-title">Physics</h3>
-        <p class="empty">Simulations coming soon.</p>
+      <div class='subject'>
+        <h3 class='subject-title'>Physics</h3>
+        <p class='empty'>Simulations coming soon.</p>
       </div>
 
-      <div class="subject">
-        <h3 class="subject-title">Chemistry</h3>
-        <p class="empty">Coming later.</p>
+      <div class='subject'>
+        <h3 class='subject-title'>Chemistry</h3>
+        <p class='empty'>Coming later.</p>
       </div>
     </section>
   </main>
@@ -80,6 +107,6 @@
     <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
   </footer>
 
-  <script src="homescript.js?v=2"></script>
+  <script src='homescript.js?v=3'></script>
 </body>
 </html>
