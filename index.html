@@ -3,17 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simdent: interactive Class 11 and 12 Physics simulations for students.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
   <title>Simdent: Simulations for Students</title>
   <link rel="stylesheet" href="homestyle.css">
 </head>
 <body>
-  <main>
-    <h1>Simdent</h1>
-    <p>Simulations for Students. Coming soon.</p>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="logo.svg" alt="" width="40" height="40">
+      <span>Simdent</span>
+    </a>
+    <nav>
+      <a href="#classes">Classes</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Learn physics by <span>doing</span></h1>
+    <p>Interactive simulations for Class 11 and 12 students. Change a value and watch what happens.</p>
+    <a class="btn" href="#classes">Explore simulations</a>
+  </section>
+
+  <main id="classes">
+    <section class="class-block">
+      <h2>Class 11 Physics</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Chapter 3</span>
+          <h3>Motion in a Plane</h3>
+          <p>Projectile motion with launch speed and angle controls.</p>
+          <span class="status">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="class-block">
+      <h2>Class 12 Physics</h2>
+      <p class="empty">Simulations coming soon.</p>
+    </section>
+
+    <section class="class-block">
+      <h2>Chemistry</h2>
+      <p class="empty">Coming later.</p>
+    </section>
   </main>
+
+  <section id="about" class="about">
+    <h2>About Simdent</h2>
+    <p>Simdent turns hard-to-picture concepts into simple, hands-on simulations. Each concept has its own page with sliders and a reset button, so you can test ideas and see the results right away.</p>
+  </section>
+
   <footer>
     <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
   </footer>
+
   <script src="homescript.js"></script>
 </body>
 </html>
