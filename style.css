@@ -465,3 +465,23 @@ footer p { margin: 0; }
   main { padding-top: 44px; }
   .block { padding: 22px; }
 }
+
+/* Mobile and touch improvements */
+html { -webkit-text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+.menu-btn { width: 44px; height: 44px; }
+.menu a { padding: 13px 14px; }
+.seg button { min-height: 44px; }
+.btn { min-height: 44px; }
+
+@media (max-width: 600px) {
+  .site-header { padding: 10px 4vw; }
+  .brand { font-size: 1.1rem; }
+  .brand img { width: 34px; height: 34px; }
+  .menu { right: -4px; min-width: min(260px, 88vw); }
+  .page-hero { padding: 48px 5vw 24px; }
+  .content { padding: 12px 4vw 56px; }
+  .block { padding: 20px; }
+  .modal-box { padding: 28px 20px; }
+  footer { padding: 22px 4vw; }
+}

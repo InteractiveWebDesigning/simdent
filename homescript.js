@@ -106,10 +106,12 @@
     });
   }
 
-  /* Rotating sphere of blue dots behind the homepage title */
+  /* Rotating sphere of blue dots behind the homepage title.
+     It follows the mouse on computers and the last touch on phones. */
   function initSphere() {
     var canvas = document.getElementById('sphere');
     if (!canvas || !canvas.getContext) return;
+    var hero = canvas.parentElement;
     var ctx = canvas.getContext('2d');
 
     var COUNT = 720;
@@ -126,23 +128,64 @@
     var cosT = Math.cos(tilt);
     var sinT = Math.sin(tilt);
     var angle = 0;
-    var size = 0;
+    var w = 0;
+    var h = 0;
     var dpr = 1;
+    var cx = 0;
+    var cy = 0;
+    var tx = 0;
+    var ty = 0;
+    var ready = false;
+    var following = false;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function limit(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
     function resize() {
       var rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      size = rect.width;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      if (!following) {
+        tx = w / 2;
+        ty = h / 2;
+      }
+      if (!ready) {
+        cx = tx;
+        cy = ty;
+        ready = true;
+      }
+    }
+
+    function aim(event) {
+      var rect = hero.getBoundingClientRect();
+      tx = limit(event.clientX - rect.left, 0, w);
+      ty = limit(event.clientY - rect.top, 0, h);
+      following = true;
+      if (reduced) {
+        cx = tx;
+        cy = ty;
+        draw();
+      }
+    }
+
+    function release() {
+      following = false;
+      tx = w / 2;
+      ty = h / 2;
+      if (reduced) {
+        cx = tx;
+        cy = ty;
+        draw();
+      }
     }
 
     function draw() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, size, size);
-      var R = size * 0.42;
-      var c = size / 2;
+      ctx.clearRect(0, 0, w, h);
+      var R = Math.min(w, h * 1.15) * 0.4;
       var cosA = Math.cos(angle);
       var sinA = Math.sin(angle);
 
@@ -161,18 +204,29 @@
 
         ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
         ctx.beginPath();
-        ctx.arc(c + x * R, c + y2 * R, 0.8 + 1.9 * depth, 0, Math.PI * 2);
+        ctx.arc(cx + x * R, cy + y2 * R, 0.8 + 1.9 * depth, 0, Math.PI * 2);
         ctx.fill();
       }
     }
 
     function frame() {
       angle += 0.004;
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
       draw();
       requestAnimationFrame(frame);
     }
 
     resize();
+
+    hero.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'mouse' || event.buttons) aim(event);
+    });
+    hero.addEventListener('pointerdown', aim);
+    hero.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'mouse') release();
+    });
+
     window.addEventListener('resize', function () {
       resize();
       if (reduced) draw();

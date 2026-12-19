@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="logo.svg" alt="Simdent logo" width="120">
+  <img src="logo.svg" alt="SimDent logo" width="120">
 </p>
 
-<h1 align="center">Simdent</h1>
+<h1 align="center">SimDent</h1>
 <p align="center"><em>Simulations for Students</em></p>
 
 ---
 
 ## Overview
 
-Simdent is a web platform of interactive physics simulations for students in Classes 11 and 12. Each simulation focuses on a single concept from the curriculum and lets learners adjust parameters with sliders and observe the results in real time. A reset control is provided on every simulation page.
+SimDent is a web platform of interactive physics simulations for students in Classes 11 and 12. Each simulation focuses on a single concept from the curriculum and lets learners adjust parameters with sliders and observe the results in real time. A reset control is provided on every simulation page.
 
 ## Scope
 
