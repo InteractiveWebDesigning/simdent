@@ -1,9 +1,19 @@
 # Simdent (Simulations for Students)
 
-Interactive simulations for Class 11 and 12 Physics.
+Interactive Class 11 and 12 Physics simulations for students. Each concept has its own simulation page with sliders and a reset button.
+
+A product of Interactive Web Designing Pvt. Ltd.
+
+## Structure
+
+```
+index.html          Homepage
+homestyle.css       Homepage styles
+homescript.js       Homepage scripts
+class11/            Class 11 chapters
+class12/            Class 12 chapters
+```
 
 ## Copyright
 
-© 2026 Interactive Web Designing Pvt. Ltd. All rights reserved.
-
-All code, simulations, text, and design in this repository are proprietary. See [LICENSE](LICENSE) for the terms. Do not copy, reuse, or redistribute any part of this project without written permission.
+Copyright (c) Interactive Web Designing Pvt. Ltd. All rights reserved. See LICENSE. The code is published for viewing only; copying, reuse, or redistribution is not permitted without written permission.
