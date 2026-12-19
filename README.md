@@ -1,19 +1,56 @@
-# Simdent (Simulations for Students)
+<p align="center">
+  <img src="logo.svg" alt="Simdent logo" width="120">
+</p>
 
-Interactive Class 11 and 12 Physics simulations for students. Each concept has its own simulation page with sliders and a reset button.
+<h1 align="center">Simdent</h1>
+<p align="center"><em>Simulations for Students</em></p>
 
-A product of Interactive Web Designing Pvt. Ltd.
+---
 
-## Structure
+## Overview
+
+Simdent is a web platform of interactive physics simulations for students in Classes 11 and 12. Each simulation focuses on a single concept from the curriculum and lets learners adjust parameters with sliders and observe the results in real time. A reset control is provided on every simulation page.
+
+## Scope
+
+| Subject   | Classes  | Status           |
+|-----------|----------|------------------|
+| Physics   | Class 11 | In development   |
+| Physics   | Class 12 | Planned          |
+| Chemistry | -        | Planned          |
+
+The content is currently in English only.
+
+## Project Structure
 
 ```
-index.html          Homepage
-homestyle.css       Homepage styles
-homescript.js       Homepage scripts
-class11/            Class 11 chapters
-class12/            Class 12 chapters
+index.html            Homepage
+homestyle.css         Homepage styles
+homescript.js         Homepage scripts
+logo.svg              Project logo
+class11/
+  ch3-motion-in-a-plane/   Chapter folder (simulation pages to be added)
+class12/                   Class 12 chapters (to be added)
 ```
 
-## Copyright
+Each simulation page is planned to have its own HTML, CSS, and JavaScript files, so that changes to one simulation do not affect another.
 
-Copyright (c) Interactive Web Designing Pvt. Ltd. All rights reserved. See LICENSE. The code is published for viewing only; copying, reuse, or redistribution is not permitted without written permission.
+## Live Site
+
+The site is published with GitHub Pages at:
+
+https://interactivewebdesigning.github.io/simdent/
+
+## Running Locally
+
+No build step is required. Open `index.html` in a web browser, or serve the folder with any static file server.
+
+## Contributing
+
+This is a proprietary project. Issues and suggestions are welcome, but contributions are accepted only with prior written permission from the copyright holder.
+
+## License
+
+Copyright (c) 2026 Interactive Web Designing Pvt. Ltd. All rights reserved.
+
+This repository is published for viewing and for access to the hosted site. Copying, modifying, distributing, or creating derivative works from the contents is not permitted without prior written permission. See [LICENSE](LICENSE) for the full terms.
