@@ -223,7 +223,159 @@
     });
   }
 
+  /* Soft silver aurora behind every page */
+  function initAurora() {
+    if (document.querySelector('.aurora')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'aurora';
+    wrap.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 4; i++) wrap.appendChild(document.createElement('i'));
+    document.body.insertBefore(wrap, document.body.firstChild);
+  }
+
+  /* Fill the left part of each slider track */
+  function initRanges() {
+    var ranges = document.querySelectorAll('input[type=range]');
+    if (!ranges.length) return;
+
+    function paint(el) {
+      var min = parseFloat(el.min) || 0;
+      var max = parseFloat(el.max) || 100;
+      var v = parseFloat(el.value) || 0;
+      var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+      var text = pct.toFixed(1) + '%';
+      if (el.getAttribute('data-fill') !== text) {
+        el.setAttribute('data-fill', text);
+        el.style.setProperty('--fill', text);
+      }
+    }
+
+    Array.prototype.forEach.call(ranges, function (el) {
+      el.addEventListener('input', function () { paint(el); });
+      paint(el);
+    });
+    setInterval(function () {
+      Array.prototype.forEach.call(ranges, paint);
+    }, 250);
+  }
+
+  /* Phones: a play screen, then fullscreen landscape for the simulation */
+  function initSimGate() {
+    var page = document.querySelector('.sim-page');
+    if (!page) return;
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var small = Math.min(window.screen.width, window.screen.height) <= 600;
+    if (!(coarse && small)) return;
+
+    var heading = document.querySelector('.sim-info h1');
+    var title = heading ? heading.textContent : document.title;
+    var backLink = document.querySelector('.back');
+    var home = backLink ? backLink.getAttribute('href') : 'index.html';
+    var logo = document.querySelector('.brand img');
+    var logoSrc = logo ? logo.getAttribute('src') : '';
+
+    var playing = false;
+    var skipped = false;
+
+    var gate = document.createElement('div');
+    gate.className = 'play-gate';
+    gate.innerHTML =
+      (logoSrc ? '<img src="' + logoSrc + '" alt="">' : '') +
+      '<h2></h2>' +
+      '<p>Tap play. Your phone switches to landscape so the simulation is bigger.</p>' +
+      '<button class="play-btn" type="button" aria-label="Play simulation">' +
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>' +
+      '<a class="gate-link" href="' + home + '">All simulations</a>';
+    gate.querySelector('h2').textContent = title;
+
+    var rotate = document.createElement('div');
+    rotate.className = 'rotate-screen';
+    rotate.hidden = true;
+    rotate.innerHTML =
+      '<svg class="rotate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' +
+      '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><line x1="11" y1="18.5" x2="13" y2="18.5" stroke-linecap="round"/></svg>' +
+      '<h2>Rotate your phone</h2>' +
+      '<p>Turn your phone sideways and the simulation will load in landscape.</p>' +
+      '<button class="gate-link" type="button">Continue in portrait</button>';
+
+    var exitButton = document.createElement('button');
+    exitButton.className = 'exit-btn';
+    exitButton.type = 'button';
+    exitButton.setAttribute('aria-label', 'Exit landscape view');
+    exitButton.textContent = '\u2715';
+
+    document.body.appendChild(gate);
+    document.body.appendChild(rotate);
+    document.body.appendChild(exitButton);
+    document.body.classList.add('gated');
+
+    function isLandscape() {
+      return window.matchMedia('(orientation: landscape)').matches;
+    }
+
+    function check() {
+      if (!playing) return;
+      var waiting = !isLandscape() && !skipped;
+      rotate.hidden = !waiting;
+      document.body.classList.toggle('gated', waiting);
+    }
+
+    function lockLandscape() {
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          var result = screen.orientation.lock('landscape');
+          if (result && result.catch) result.catch(function () {});
+        }
+      } catch (err) { /* Not supported on this phone. */ }
+    }
+
+    function play() {
+      var el = document.documentElement;
+      var request = el.requestFullscreen || el.webkitRequestFullscreen;
+      var pending = null;
+      try { pending = request ? request.call(el) : null; } catch (err) { pending = null; }
+      if (pending && pending.then) {
+        pending.then(lockLandscape, function () {});
+      } else {
+        lockLandscape();
+      }
+      playing = true;
+      skipped = false;
+      gate.hidden = true;
+      document.body.classList.add('playing');
+      document.body.classList.remove('gated');
+      check();
+    }
+
+    function leave() {
+      playing = false;
+      skipped = false;
+      try {
+        if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+      } catch (err) { /* Ignore. */ }
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      } catch (err) { /* Ignore. */ }
+      rotate.hidden = true;
+      gate.hidden = false;
+      document.body.classList.remove('playing');
+      document.body.classList.add('gated');
+    }
+
+    gate.querySelector('.play-btn').addEventListener('click', play);
+    rotate.querySelector('button').addEventListener('click', function () {
+      skipped = true;
+      check();
+    });
+    exitButton.addEventListener('click', leave);
+    window.addEventListener('resize', check);
+    window.addEventListener('orientationchange', check);
+  }
+
+  initAurora();
   initMenu();
+  initRanges();
+  initSimGate();
   initChooser();
   initModal();
   initSphere();
