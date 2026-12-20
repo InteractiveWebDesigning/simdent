@@ -118,3 +118,20 @@
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
 .two input { width: 100%; }
 .ctrl .row input[type=number] { width: 104px; }
+
+/* Cleaner look: fewer divider lines */
+.controls, .stage, .readout { border: 0; }
+.controls, .stage { background: var(--panel); }
+.readout { background: var(--panel-2); }
+.back { border: 0; background: var(--panel-2); }
+.chip { border: 0; }
+.controls > .status {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-weight: 400;
+}
+.controls > .status::before { display: none; }
+.controls > .status:empty { display: none; }

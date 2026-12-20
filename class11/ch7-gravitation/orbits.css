@@ -117,3 +117,10 @@
 }
 .chip:hover { background: var(--panel-3); border-color: #5a5a5a; }
 .ctrl .row input[type=number] { width: 116px; }
+
+/* Cleaner look: fewer divider lines */
+.controls, .stage, .readout { border: 0; }
+.controls, .stage { background: var(--panel); }
+.readout { background: var(--panel-2); }
+.back { border: 0; background: var(--panel-2); }
+.chip { border: 0; }

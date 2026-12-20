@@ -116,7 +116,7 @@
     ctx.lineTo(bx, by);
     ctx.stroke();
 
-    ctx.fillStyle = '#f5c542';
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(bx, by, 16, 0, Math.PI * 2);
     ctx.fill();

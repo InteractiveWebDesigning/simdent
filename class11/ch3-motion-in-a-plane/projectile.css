@@ -102,3 +102,10 @@
   .readout { padding: 8px 10px; }
   .readout.wide { grid-column: 1 / -1; }
 }
+
+/* Cleaner look: fewer divider lines */
+.controls, .stage, .readout { border: 0; }
+.controls, .stage { background: var(--panel); }
+.readout { background: var(--panel-2); }
+.back { border: 0; background: var(--panel-2); }
+.chip { border: 0; }

@@ -140,3 +140,10 @@
   .arrow { font-size: 1.5rem; }
   .lbl { width: 34px; font-size: 1rem; }
 }
+
+/* Cleaner look: fewer divider lines */
+.controls, .stage, .readout { border: 0; }
+.controls, .stage { background: var(--panel); }
+.readout { background: var(--panel-2); }
+.back { border: 0; background: var(--panel-2); }
+.chip { border: 0; }

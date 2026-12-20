@@ -528,3 +528,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .email:hover { border-color: var(--gold); }
 
 footer { border-top-color: rgba(212, 175, 55, 0.25); }
+
+/* Cleaner look: fewer divider lines */
+.site-header { border-bottom: 0; }
+footer { border-top: 0; }
+.block, .modal-box, .menu { border-color: transparent; }
+.card, .card:hover { border-color: transparent; }
+.status { border: 0; background: var(--panel-3); }
+.seg { border: 0; }
