@@ -1,6 +1,6 @@
 /* SimDent homepage extras. Copyright Interactive Web Designing Pvt. Ltd. */
 
-/* Aurora background: blue and green */
+/* Aurora background: warm gold */
 .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 
 .aurora i {
@@ -14,24 +14,25 @@
 
 .aurora i:nth-child(1) {
   width: 100vw; height: 30vh; left: -4vw; top: -12vh;
-  background: linear-gradient(90deg, #059669, #34d399, #10b981);
-  opacity: 0.6;
+  background: linear-gradient(90deg, #b8860b, #d4a017, #e8b923);
+  opacity: 0.5;
   animation: aurora-a 18s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(2) {
   width: 60vw; height: 32vh; right: -14vw; top: 8vh;
-  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  background: linear-gradient(90deg, #a16207, #c8921a, #d4a017);
+  opacity: 0.4;
   animation: aurora-b 22s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(3) {
   width: 80vw; height: 30vh; left: 6vw; top: 34vh;
-  background: linear-gradient(90deg, #34d399, #3b82f6);
-  opacity: 0.3;
+  background: linear-gradient(90deg, #e8b923, #f0d27a, #d4a017);
+  opacity: 0.26;
   animation: aurora-c 26s ease-in-out infinite alternate;
 }
 .aurora i:nth-child(4) {
   width: 50vw; height: 40vh; left: 30vw; bottom: -12vh;
-  background: linear-gradient(90deg, #3b82f6, #10b981);
+  background: linear-gradient(90deg, #d4a017, #e0a526, #b8860b);
   opacity: 0.26;
   animation: aurora-d 20s ease-in-out infinite alternate;
 }
@@ -67,7 +68,7 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0) 0%, rgba(52, 211, 153, 0.35) 25%, rgba(59, 130, 246, 0.3) 65%, rgba(59, 130, 246, 0) 100%);
+  background: linear-gradient(90deg, rgba(212, 160, 23, 0) 0%, rgba(232, 185, 35, 0.35) 25%, rgba(184, 134, 11, 0.3) 65%, rgba(212, 160, 23, 0) 100%);
   background-size: 200% 100%;
   animation: title-aurora 10s ease-in-out infinite alternate;
 }

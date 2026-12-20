@@ -493,3 +493,21 @@ footer { border-top: 0; }
 .card, .card:hover { border-color: transparent; }
 .status { border: 0; background: var(--panel-3); }
 .seg { border: 0; }
+
+/* Warm gold accents */
+:root {
+  --gold: #d4a017;
+  --gold-soft: #f0d27a;
+}
+
+:focus-visible { outline-color: var(--gold-soft); }
+.menu a:hover,
+.menu a[aria-current='page'] { color: var(--gold-soft); }
+.chooser-label { color: var(--gold-soft); }
+.seg button.active { background: var(--gold); color: #0a0a0a; }
+.buttons .btn-start { background: var(--gold); border-color: var(--gold); color: #0a0a0a; }
+.buttons .btn-start:hover { background: var(--gold-soft); border-color: var(--gold-soft); }
+.view-title, .block h2, .editor-title, .sim-info .crumb { color: var(--gold-soft); }
+.card .tag { background: rgba(212, 160, 23, 0.16); color: var(--gold-soft); }
+.status::before { background: var(--gold); }
+.email:hover { border-color: var(--gold); }
