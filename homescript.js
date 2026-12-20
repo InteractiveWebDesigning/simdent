@@ -223,6 +223,66 @@
     });
   }
 
+  /* Light and dark theme switch on every page */
+  function initTheme() {
+    var KEY = 'simdent-theme';
+    var wrap = document.querySelector('.site-header .menu-wrap');
+    var onSim = !!document.querySelector('.sim-page');
+
+    function saved() {
+      try { return window.localStorage.getItem(KEY); } catch (err) { return null; }
+    }
+
+    function save(value) {
+      try { window.localStorage.setItem(KEY, value); } catch (err) { /* Storage can be blocked. */ }
+    }
+
+    var ICONS =
+      '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+      '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+
+    var buttons = [];
+
+    function make(className) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.innerHTML = ICONS;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        apply(next);
+        save(next);
+      });
+      buttons.push(button);
+      return button;
+    }
+
+    function apply(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+      });
+      var meta = document.querySelector('meta[name=theme-color]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f5f8' : '#0a0a0a');
+    }
+
+    if (wrap && wrap.parentNode) {
+      var header = wrap.parentNode;
+      var actions = document.createElement('div');
+      actions.className = 'header-actions';
+      header.insertBefore(actions, wrap);
+      actions.appendChild(make('theme-toggle'));
+      actions.appendChild(wrap);
+    }
+    if (onSim) document.body.appendChild(make('theme-fab'));
+
+    apply(saved() === 'light' ? 'light' : 'dark');
+  }
+
   /* Soft silver aurora behind every page */
   function initAurora() {
     if (document.querySelector('.aurora')) return;
@@ -373,6 +433,7 @@
   }
 
   initAurora();
+  initTheme();
   initMenu();
   initRanges();
   initSimGate();
