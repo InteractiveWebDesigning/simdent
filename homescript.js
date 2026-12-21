@@ -158,10 +158,19 @@
         var z2 = p[1] * sinT + z * cosT;
         var depth = (z2 + 1) / 2;
 
-        var r = Math.round(30 + 4 * depth);
-        var g = Math.round(70 + 130 * depth);
-        var b = Math.round(200 + 45 * depth);
-        var alpha = (0.14 + 0.86 * depth).toFixed(2);
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var r, g, b, alpha;
+        if (dark) {
+          r = 0;
+          g = Math.round(120 + 109 * depth);
+          b = Math.round(200 + 55 * depth);
+          alpha = (0.14 + 0.86 * depth).toFixed(2);
+        } else {
+          r = Math.round(30 + 17 * depth);
+          g = Math.round(70 + 40 * depth);
+          b = Math.round(200 + 40 * depth);
+          alpha = (0.16 + 0.74 * depth).toFixed(2);
+        }
 
         ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
         ctx.beginPath();
@@ -283,7 +292,59 @@
     apply(saved() === 'light' ? 'light' : 'dark');
   }
 
-  /* Soft silver aurora behind every page */
+  /* Light and dark themes with a toggle button in the title bar */
+  function initTheme() {
+    var root = document.documentElement;
+    var KEY = 'simdent-theme';
+    var SUN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var MOON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+    function current() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+
+    function apply(theme) {
+      if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      var meta = document.querySelector('meta[name=theme-color]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#F7F8FA');
+    }
+
+    var saved = null;
+    try { saved = window.localStorage.getItem(KEY); } catch (err) { saved = null; }
+    apply(saved === 'dark' ? 'dark' : 'light');
+
+    var header = document.querySelector('.site-header');
+    var menuWrap = document.querySelector('.menu-wrap');
+    if (!header || !menuWrap) return;
+
+    var actions = document.createElement('div');
+    actions.className = 'header-actions';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-btn';
+
+    function paint() {
+      var dark = current() === 'dark';
+      var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+      button.innerHTML = dark ? SUN : MOON;
+    }
+
+    button.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { window.localStorage.setItem(KEY, next); } catch (err) { /* Storage can be blocked. */ }
+      paint();
+      window.dispatchEvent(new Event('simdent-theme'));
+    });
+
+    header.insertBefore(actions, menuWrap);
+    actions.appendChild(button);
+    actions.appendChild(menuWrap);
+    paint();
+  }
+
+  /* Soft aurora behind every page */
   function initAurora() {
     if (document.querySelector('.aurora')) return;
     var wrap = document.createElement('div');
@@ -432,6 +493,7 @@
     window.addEventListener('orientationchange', check);
   }
 
+  initTheme();
   initAurora();
   initTheme();
   initMenu();

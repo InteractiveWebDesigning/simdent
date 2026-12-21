@@ -2,6 +2,10 @@
 (function () {
   'use strict';
 
+  function canvasBg() {
+    return getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim() || '#0b0b0b';
+  }
+
   var canvas = document.getElementById('sim');
   var ctx = canvas.getContext('2d');
   var W = 800;
@@ -92,7 +96,7 @@
   }
 
   function draw() {
-    ctx.fillStyle = '#0b0b0b';
+    ctx.fillStyle = canvasBg();
     ctx.fillRect(0, 0, W, H);
 
     ctx.strokeStyle = '#4a4a4a';
@@ -191,4 +195,7 @@
   byId('start').addEventListener('click', start);
   byId('reset').addEventListener('click', reset);
   changed();
+}
+
+  window.addEventListener('simdent-theme', function () { draw(); });
 })();
