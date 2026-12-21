@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='theme-color' content='#F7F8FA'>
+  <meta name='description' content='Enthalpy and heat flow simulation for Class 11 Chemistry.'>
+  <link rel='icon' href='../../../logo.svg' type='image/svg+xml'>
+  <title>Enthalpy and Heat Flow: SimDent</title>
+  <script>try{if(localStorage.getItem('simdent-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <link rel='stylesheet' href='../../../style.css?v=8'>
+  <link rel='stylesheet' href='enthalpy.css?v=1'>
+</head>
+<body>
+  <header class='site-header'>
+    <a href='../../../index.html' class='brand'>
+      <img src='../../../logo.svg' alt='' width='40' height='40'>
+      <span>SimDent</span>
+    </a>
+    <div class='menu-wrap'>
+      <button id='menu-toggle' class='menu-btn' type='button' aria-label='Open menu' aria-expanded='false' aria-controls='site-menu'>
+        <svg width='22' height='22' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><circle cx='12' cy='5' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='12' cy='19' r='2'/></svg>
+      </button>
+      <ul id='site-menu' class='menu' hidden>
+        <li><a href='../../../about.html?v=2'>About</a></li>
+        <li><a href='../../../contact.html?v=2'>Contact</a></li>
+        <li><a href='../../../terms.html?v=2'>Terms and Conditions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class='page-body'>
+    <div class='sim-page'>
+      <a class='back' href='../../../index.html'>&larr; All simulations</a>
+
+      <aside class='controls'>
+        <h2>Controls</h2>
+        <p class='hint'>Drag a slider, or type a value in the box next to it.</p>
+        <div class='ctrl'>
+          <label for='hr-num'>Reactants energy (kJ)</label>
+          <div class='row'>
+            <input type='range' id='hr' min='0' max='300' step='5' value='150' aria-label='Reactants energy (kJ) slider'>
+            <input type='number' id='hr-num' min='0' max='300' step='any' value='150' placeholder='0 to 300'>
+          </div>
+        </div>
+        <div class='ctrl'>
+          <label for='hp-num'>Products energy (kJ)</label>
+          <div class='row'>
+            <input type='range' id='hp' min='0' max='300' step='5' value='50' aria-label='Products energy (kJ) slider'>
+            <input type='number' id='hp-num' min='0' max='300' step='any' value='50' placeholder='0 to 300'>
+          </div>
+        </div>
+        <div class='ctrl'>
+          <label for='ea-num'>Activation energy Ea (kJ)</label>
+          <div class='row'>
+            <input type='range' id='ea' min='5' max='200' step='5' value='60' aria-label='Activation energy Ea (kJ) slider'>
+            <input type='number' id='ea-num' min='5' max='200' step='any' value='60' placeholder='5 to 200'>
+          </div>
+        </div>
+        <div class='ctrl'>
+          <label class='check' for='catalyst'><input type='checkbox' id='catalyst'> Add a catalyst (lowers Ea by 40%)</label>
+        </div>
+        <div class='buttons'>
+          <button class='btn btn-start' id='start' type='button'>Start</button>
+          <button class='btn' id='reset' type='button'>Reset</button>
+        </div>
+      </aside>
+
+      <section class='sim-main'>
+        <div class='stage'>
+        <canvas id='sim' width='800' height='450' role='img' aria-label='Reaction energy profile animation'></canvas>
+        <div class='readouts'>
+          <div class='readout'><span>Enthalpy change ΔH</span><strong id='out-dh'>0</strong></div>
+          <div class='readout'><span>Activation energy</span><strong id='out-ea'>0</strong></div>
+          <div class='readout'><span>Energy now</span><strong id='out-e'>0</strong></div>
+          <div class='readout'><span>Surroundings</span><strong id='out-temp'>0</strong></div>
+          <div class='readout'><span>Type</span><strong id='out-type'>0</strong></div>
+        </div>
+      </div>
+      </section>
+
+      <section class='sim-info'>
+        <p class='crumb'>Class 11 · Chemistry · Thermodynamics</p>
+        <h1>Enthalpy and Heat Flow</h1>
+        <p class='lead'>Set the energy of the reactants and products and follow the reaction along its energy profile. See the heat flow and how the surroundings change temperature.</p>
+        <p class='note'>ΔH = energy of products − energy of reactants. A negative ΔH releases heat (exothermic) and a positive ΔH absorbs heat (endothermic). A catalyst lowers Ea but does not change ΔH.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
+  </footer>
+
+  <script src='../../../homescript.js?v=8'></script>
+  <script src='enthalpy.js?v=1'></script>
+</body>
+</html>

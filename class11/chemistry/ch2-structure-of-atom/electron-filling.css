@@ -39,3 +39,26 @@
   .arrow { font-size: 1.5rem; }
   .lbl { width: 34px; font-size: 1rem; }
 }
+
+.stage { position: relative; }
+
+.hud {
+  position: absolute;
+  top: 52px;
+  left: 28px;
+  z-index: 2;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .hud { top: 40px; left: 14px; padding: 6px 10px; font-size: 0.8rem; }
+}

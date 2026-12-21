@@ -41,6 +41,36 @@
   var t = 0;
   var acc = 0;
 
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function hud(lines, right) {
+    ctx.save();
+    ctx.font = '600 15px system-ui, sans-serif';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    var pad = 10;
+    var lh = 22;
+    var w = 0;
+    lines.forEach(function (l) { w = Math.max(w, ctx.measureText(l).width); });
+    var bw = w + pad * 2;
+    var bh = lines.length * lh + pad * 2 - 4;
+    var bx = right ? W - bw - 14 : 14;
+    roundRect(bx, 14, bw, bh, 10);
+    ctx.fillStyle = 'rgba(255,255,255,0.1)';
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    lines.forEach(function (l, i) { ctx.fillText(l, bx + pad, 14 + pad - 2 + i * lh); });
+    ctx.restore();
+  }
+
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function byId(id) { return document.getElementById(id); }
   function setText(id, text) { byId(id).textContent = text; }
@@ -161,7 +191,7 @@
     }
   }
 
-  function draw() {
+  function drawScene() {
     ctx.fillStyle = canvasBg();
     ctx.fillRect(0, 0, W, H);
 
@@ -244,6 +274,22 @@
       ctx.textAlign = 'center';
       ctx.fillText('Press Start to begin the reaction', L + pw / 2, TOP + ph / 2);
     }
+  }
+
+  function drawHud() {
+    if (!eq || !valid) return;
+    var V = val('vol');
+    var lines = [];
+    for (var j = 0; j < 4; j++) {
+      if (eq.nu[j] > 0) lines.push('[' + sub(eq.names[j]) + '] = ' + fmt(n[j] / V) + ' mol/L');
+    }
+    lines.push('Q = ' + fmt(Math.exp(lnQ(n))) + ',  Kc = ' + fmt(Kc()));
+    hud(lines, true);
+  }
+
+  function draw() {
+    drawScene();
+    drawHud();
   }
 
   function readouts() {

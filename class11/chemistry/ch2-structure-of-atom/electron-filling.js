@@ -31,6 +31,9 @@
   var DEFAULT_Z = 6;
 
   var diagram = document.getElementById('diagram');
+  var hudBox = document.createElement('div');
+  hudBox.className = 'hud';
+  diagram.parentNode.insertBefore(hudBox, diagram);
   var Z = DEFAULT_Z;
   var finalCounts = {};
   var sequence = [];
@@ -148,6 +151,13 @@
     }
     diagram.innerHTML = html;
     setText('out-count', k + ' of ' + Z);
+    updateHud(k);
+  }
+
+  function updateHud(k) {
+    hudBox.innerHTML = '<div>Z = ' + Z + ' \u00b7 ' + SYMBOLS[Z - 1] + '</div>'
+      + '<div>Placed: ' + k + ' / ' + Z + '</div>'
+      + '<div>Unpaired: ' + unpaired(countsAt(k)) + '</div>';
   }
 
   function info() {

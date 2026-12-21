@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='theme-color' content='#F7F8FA'>
+  <meta name='description' content='Position-time graph simulation for Class 11 Physics.'>
+  <link rel='icon' href='../../logo.svg' type='image/svg+xml'>
+  <title>Position-Time Graph: SimDent</title>
+  <script>try{if(localStorage.getItem('simdent-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+  <link rel='stylesheet' href='../../style.css?v=8'>
+  <link rel='stylesheet' href='position-time.css?v=1'>
+</head>
+<body>
+  <header class='site-header'>
+    <a href='../../index.html' class='brand'>
+      <img src='../../logo.svg' alt='' width='40' height='40'>
+      <span>SimDent</span>
+    </a>
+    <div class='menu-wrap'>
+      <button id='menu-toggle' class='menu-btn' type='button' aria-label='Open menu' aria-expanded='false' aria-controls='site-menu'>
+        <svg width='22' height='22' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><circle cx='12' cy='5' r='2'/><circle cx='12' cy='12' r='2'/><circle cx='12' cy='19' r='2'/></svg>
+      </button>
+      <ul id='site-menu' class='menu' hidden>
+        <li><a href='../../about.html?v=2'>About</a></li>
+        <li><a href='../../contact.html?v=2'>Contact</a></li>
+        <li><a href='../../terms.html?v=2'>Terms and Conditions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class='page-body'>
+    <div class='sim-page'>
+      <a class='back' href='../../index.html'>&larr; All simulations</a>
+
+      <aside class='controls'>
+        <h2>Controls</h2>
+        <p class='hint'>Drag a slider, or type a value in the box next to it.</p>
+        <div class='ctrl'>
+          <label for='x0-num'>Starting position (m)</label>
+          <div class='row'>
+            <input type='range' id='x0' min='-50' max='50' step='1' value='-20' aria-label='Starting position (m) slider'>
+            <input type='number' id='x0-num' min='-50' max='50' step='any' value='-20' placeholder='-50 to 50'>
+          </div>
+        </div>
+        <div class='ctrl'>
+          <label for='v-num'>Starting velocity (m/s)</label>
+          <div class='row'>
+            <input type='range' id='v' min='-20' max='20' step='0.5' value='5' aria-label='Starting velocity (m/s) slider'>
+            <input type='number' id='v-num' min='-20' max='20' step='any' value='5' placeholder='-20 to 20'>
+          </div>
+        </div>
+        <div class='ctrl'>
+          <label for='a-num'>Acceleration (m/s²)</label>
+          <div class='row'>
+            <input type='range' id='a' min='-5' max='5' step='0.1' value='0' aria-label='Acceleration (m/s²) slider'>
+            <input type='number' id='a-num' min='-5' max='5' step='any' value='0' placeholder='-5 to 5'>
+          </div>
+        </div>
+        <div class='buttons'>
+          <button class='btn btn-start' id='start' type='button'>Start</button>
+          <button class='btn' id='reset' type='button'>Reset</button>
+        </div>
+      </aside>
+
+      <section class='sim-main'>
+        <div class='stage'>
+        <canvas id='sim' width='800' height='450' role='img' aria-label='Position-time graph animation'></canvas>
+        <div class='readouts'>
+          <div class='readout'><span>Time</span><strong id='out-t'>0</strong></div>
+          <div class='readout'><span>Position</span><strong id='out-x'>0</strong></div>
+          <div class='readout'><span>Velocity</span><strong id='out-v'>0</strong></div>
+          <div class='readout'><span>Acceleration</span><strong id='out-a'>0</strong></div>
+        </div>
+      </div>
+      </section>
+
+      <section class='sim-info'>
+        <p class='crumb'>Class 11 · Physics · Motion in a Straight Line</p>
+        <h1>Position–Time Graph</h1>
+        <p class='lead'>Choose where the car starts, how fast it moves and how it speeds up, then watch the position–time graph draw itself. The slope of the graph is the velocity.</p>
+        <p class='note'>A straight line means constant velocity. A curve means the velocity is changing. The dashed line shows the slope at the moving point.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; Interactive Web Designing Pvt. Ltd. All rights reserved.</p>
+  </footer>
+
+  <script src='../../homescript.js?v=8'></script>
+  <script src='position-time.js?v=1'></script>
+</body>
+</html>
