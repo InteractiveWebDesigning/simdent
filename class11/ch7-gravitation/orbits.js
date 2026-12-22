@@ -265,7 +265,6 @@
   byId('start').addEventListener('click', start);
   byId('reset').addEventListener('click', reset);
   changed();
-}
 
   window.addEventListener('simdent-theme', function () { draw(); });
 })();

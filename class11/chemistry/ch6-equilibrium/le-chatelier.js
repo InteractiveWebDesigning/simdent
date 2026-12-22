@@ -461,7 +461,6 @@
   byId('reset').addEventListener('click', resetAll);
 
   loadPreset('haber');
-}
 
   window.addEventListener('simdent-theme', function () { draw(); });
 })();
