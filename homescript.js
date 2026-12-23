@@ -108,8 +108,25 @@
 
   /* Rotating sphere of blue dots behind the homepage title.
      It stays in the centre and does not react to the pointer or touch. */
+  /* Give every page without a hero sphere one behind its title */
+  function addTitleSpheres() {
+    if (document.getElementById('sphere')) return;
+    var holders = document.querySelectorAll('.page-hero, .sim-info');
+    Array.prototype.forEach.call(holders, function (holder) {
+      if (holder.querySelector('canvas.sphere-bg')) return;
+      var canvas = document.createElement('canvas');
+      canvas.className = 'sphere-bg';
+      canvas.setAttribute('aria-hidden', 'true');
+      holder.insertBefore(canvas, holder.firstChild);
+    });
+  }
+
   function initSphere() {
-    var canvas = document.getElementById('sphere');
+    var list = document.querySelectorAll('#sphere, canvas.sphere-bg');
+    Array.prototype.forEach.call(list, buildSphere);
+  }
+
+  function buildSphere(canvas) {
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
 
@@ -434,7 +451,7 @@
     window.addEventListener('orientationchange', check);
   }
 
-  [initTheme, initAurora, initMenu, initRanges, initSimGate, initChooser, initModal, initSphere, initReveal].forEach(function (fn) {
+  [initTheme, initAurora, initMenu, initRanges, initSimGate, initChooser, initModal, addTitleSpheres, initSphere, initReveal].forEach(function (fn) {
     try {
       fn();
     } catch (err) {
