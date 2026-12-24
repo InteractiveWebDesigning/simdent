@@ -774,3 +774,28 @@ canvas.sphere-bg {
   pointer-events: none;
   z-index: 0;
 }
+
+/* Terms pop-up */
+html.terms-pending body > *:not(.terms-gate) { visibility: hidden; }
+body.terms-open { overflow: hidden; }
+
+.terms-gate {
+  z-index: 300;
+  background: var(--overlay);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.terms-gate .modal-box { max-width: 460px; }
+.terms-gate .btn { width: 100%; }
+.terms-gate .gate-link { display: inline-block; margin-top: 10px; }
+
+.terms-list {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  text-align: left;
+  color: var(--muted);
+}
+
+.terms-list li { margin-bottom: 8px; }
+.accept-row { margin: 8px 0 0; text-align: center; }

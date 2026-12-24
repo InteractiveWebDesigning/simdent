@@ -451,7 +451,100 @@
     window.addEventListener('orientationchange', check);
   }
 
-  [initTheme, initAurora, initMenu, initRanges, initSimGate, initChooser, initModal, addTitleSpheres, initSphere, initReveal].forEach(function (fn) {
+  /* Ask visitors to accept the terms before they use the site */
+  function initTerms() {
+    var KEY = 'simdent-terms';
+    var root = document.documentElement;
+
+    function accepted() {
+      try { if (window.localStorage.getItem(KEY) === 'accepted') return true; } catch (err) { /* ignore */ }
+      try { if (window.sessionStorage.getItem(KEY) === 'accepted') return true; } catch (err) { /* ignore */ }
+      return false;
+    }
+
+    function remember() {
+      try { window.localStorage.setItem(KEY, 'accepted'); } catch (err) { /* ignore */ }
+      try { window.sessionStorage.setItem(KEY, 'accepted'); } catch (err) { /* ignore */ }
+    }
+
+    function brandLink(name) {
+      var brand = document.querySelector('.brand');
+      var href = brand ? (brand.getAttribute('href') || 'index.html') : 'index.html';
+      return href.replace('index.html', name);
+    }
+
+    function make(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    var acceptOnPage = document.getElementById('accept-terms');
+    if (acceptOnPage) {
+      root.classList.remove('terms-pending');
+      acceptOnPage.addEventListener('click', function () {
+        remember();
+        window.location.href = brandLink('index.html');
+      });
+      return;
+    }
+
+    if (accepted()) {
+      root.classList.remove('terms-pending');
+      return;
+    }
+
+    var gate = make('div', 'modal open terms-gate');
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'true');
+    gate.setAttribute('aria-labelledby', 'terms-title');
+
+    var box = make('div', 'modal-box');
+    var title = make('h2', '', 'Welcome to SimDent');
+    title.setAttribute('id', 'terms-title');
+    box.appendChild(title);
+    box.appendChild(make('p', '', 'Please accept our terms to continue.'));
+
+    var list = make('ul', 'terms-list');
+    list.appendChild(make('li', '', 'SimDent is for learning. The simulations are simplified.'));
+    list.appendChild(make('li', '', 'Everything here belongs to Interactive Web Designing Pvt. Ltd. Please do not copy it without permission.'));
+    list.appendChild(make('li', '', 'The site is provided as is, without guarantees.'));
+    box.appendChild(list);
+
+    var accept = make('button', 'btn btn-start', 'Accept and continue');
+    accept.type = 'button';
+    accept.setAttribute('id', 'terms-accept');
+    box.appendChild(accept);
+
+    var link = make('a', 'gate-link', 'Read the full terms');
+    link.setAttribute('href', brandLink('terms.html'));
+    box.appendChild(link);
+
+    gate.appendChild(box);
+    document.body.appendChild(gate);
+    document.body.classList.add('terms-open');
+    root.classList.remove('terms-pending');
+
+    var locked = [];
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== gate && !el.classList.contains('aurora')) {
+        el.setAttribute('inert', '');
+        locked.push(el);
+      }
+    });
+
+    accept.addEventListener('click', function () {
+      remember();
+      locked.forEach(function (el) { el.removeAttribute('inert'); });
+      document.body.classList.remove('terms-open');
+      document.body.removeChild(gate);
+    });
+
+    accept.focus();
+  }
+
+  [initTheme, initAurora, initMenu, initRanges, initSimGate, initChooser, initModal, addTitleSpheres, initSphere, initReveal, initTerms].forEach(function (fn) {
     try {
       fn();
     } catch (err) {
