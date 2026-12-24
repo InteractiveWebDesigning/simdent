@@ -483,6 +483,11 @@
     var acceptOnPage = document.getElementById('accept-terms');
     if (acceptOnPage) {
       root.classList.remove('terms-pending');
+      if (accepted()) {
+        var acceptRow = document.querySelector('.accept-row') || acceptOnPage;
+        acceptRow.hidden = true;
+        return;
+      }
       acceptOnPage.addEventListener('click', function () {
         remember();
         window.location.href = brandLink('index.html');
